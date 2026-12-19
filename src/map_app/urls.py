@@ -1,11 +1,12 @@
 from django.urls import path
 
-from map_app import views
+from map_app import media_delivery, views
 from map_app.video_processing_callback import video_processing_callback_view
 
 app_name = "map_app"
 
 urlpatterns = [
+    path("site-media/<path:name>", media_delivery.deliver, name="media_delivery"),
     path("", views.map_view, name="map"),
     path("videos/", views.video_library_view, name="video_library"),
     path("videos/<int:video_id>/short/", views.video_short_detail_view, name="video_short_detail"),
