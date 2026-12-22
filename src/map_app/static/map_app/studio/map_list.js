@@ -48,21 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-// Keep Django's persisted sidebar state and existing keyboard handler.
-document.addEventListener("DOMContentLoaded", () => {
-    const button = document.getElementById("toggle-nav-sidebar");
-    const links = document.querySelector("#header .admin-user-links");
-    if (!button || !links) return;
-    button.className = "admin-header-action studio-menu";
-    button.type = "button";
-    button.textContent = "メニュー";
-    button.setAttribute("aria-controls", "nav-sidebar");
-    const sync = () => button.setAttribute("aria-expanded", String(document.getElementById("main").classList.contains("shifted")));
-    sync();
-    button.addEventListener("click", sync);
-    links.prepend(button);
-});
-
 function compactVideoFilters(filter) {
     const groups = [...filter.querySelectorAll(".list-filter-dropdown")];
     const status = groups.find(group => group.querySelector('option[value*="processing_status__exact="]'));

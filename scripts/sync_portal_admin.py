@@ -42,3 +42,5 @@ selectors = (
 mobile = cards.split("@media (max-width: 760px) {", 1)[1].split("    .admin-model-card-actions {", 1)[0]
 recent = "\n\n".join(map(rules, selectors))
 (out / "recent.css").write_text(notice + recent + "\n\n@media (max-width: 760px) {" + mobile.rstrip() + "\n}\n")
+
+(out / "admin_navigation.js").write_bytes((assets / "admin/js/admin_navigation.js").read_bytes())
