@@ -85,6 +85,9 @@
 
 {% block content %}
 <div id="content-main" class="app-list">
+  {% if studio_site %}
+    {% include "admin/studio/dashboard.html" %}
+  {% else %}
   {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
 
   <div class="pm-data-management-panel">
@@ -103,7 +106,7 @@
           </div>
       </div>
   </div>
-  {% if studio_site %}{% include "admin/studio/recent.html" %}{% endif %}
+  {% endif %}
 </div>
 {% endblock %}
 

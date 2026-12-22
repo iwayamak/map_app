@@ -12,7 +12,7 @@
 {% endblock %}
 
 {% block content %}
-<h1>重複ロケーション候補</h1>
+{% if not studio_site %}<h1>重複ロケーション候補</h1>{% endif %}
 <p class="dup-page-note">
     名称類似度・座標距離・タグ一致率をもとに、重複の可能性がある場所を表示しています。
 </p>
