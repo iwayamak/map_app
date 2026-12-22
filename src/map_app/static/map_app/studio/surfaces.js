@@ -29,8 +29,39 @@ document.addEventListener("DOMContentLoaded", () => {
             link.setAttribute("aria-label", link.title || label);
         }
     }
-    for (const button of document.querySelectorAll('#changelist .actions button[name="index"]')) {
-        button.textContent = "実行";
+    // Keep Django's index, select_across, CSRF and confirmation flow intact.
+    for (const button of document.querySelectorAll('#changelist-form .actions button[name="index"]')) {
+        if (button.textContent.trim() === "Run") button.textContent = "実行";
+        const bar = button.closest(".actions");
+        const form = button.form;
+        const select = bar.querySelector('select[name="action"]');
+        if (!select || !form || !form.querySelector(".action-select")) continue;
+        const choices = Array.from(select.options).filter(option => option.value);
+        if (choices.length !== 1 || choices[0].value !== "delete_selected" ||
+            select.disabled || choices[0].disabled) continue;
+
+        (select.closest("label") || select).hidden = true;
+        select.required = false;
+        select.value = "";
+        button.classList.add("selection-delete");
+        button.textContent = "選択した項目を削除";
+        const sync = () => {
+            button.disabled = !form.querySelector(".action-select:checked:not(:disabled)");
+        };
+        form.addEventListener("change", sync);
+        form.addEventListener("click", event => {
+            if (event.target.closest(".actions .clear a")) queueMicrotask(sync);
+        });
+        window.addEventListener("pageshow", () => {
+            select.value = "";
+            sync();
+        });
+        sync();
+        // Only this submitter may request deletion, never an inline Save.
+        form.addEventListener("submit", event => {
+            select.value = event.submitter === button ? "delete_selected" : "";
+            if (event.submitter === button && button.disabled) event.preventDefault();
+        });
     }
     const captions = new Map(Object.entries({
         "Admin Interface": "表示設定", Themes: "テーマ", "Theme を変更": "テーマの変更",

@@ -290,3 +290,16 @@ body #content #location_form #geocoding-status {
     }
     body #content #location_form #geocoding-wrapper .geocoding-button { width: 100% }
 }
+
+/* Single-action bulk deletion still opens the standard confirmation page. */
+#content #changelist #changelist-form .actions [hidden] { display: none }
+#content #changelist #changelist-form .actions button.selection-delete {
+    min-height: 44px !important; padding: 0 18px; background: #fff1ef; color: #a1221a;
+    border: 1px solid #e6b9b5; box-shadow: none; border-radius: 24px;
+}
+#content #changelist #changelist-form .actions button.selection-delete:enabled:hover {
+    background: #a1221a; color: white;
+}
+#content #changelist #changelist-form .actions button.selection-delete:disabled {
+    background: #e5ebea; color: #52636c; border-color: #c7d7d5; cursor: not-allowed; opacity: 1;
+}
