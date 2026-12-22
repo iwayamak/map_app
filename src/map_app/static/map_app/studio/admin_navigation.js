@@ -86,3 +86,113 @@ if (studioAccount) {
         }
     });
 }
+
+// Keep the named select as the only submitted field, including popup additions.
+function setupStudioChoices(select) {
+    const permissions = select.name !== "groups";
+    const title = permissions ? (select.name === "permissions" ? "権限" : "個別の権限") : "グループ";
+    const label = document.querySelector('legend[for="' + select.id + '"]');
+    const help = document.getElementById(select.id + "_helptext");
+    const panel = document.createElement("div");
+    panel.className = "studio-choices";
+    panel.setAttribute("role", "group");
+    panel.setAttribute("aria-label", title);
+    panel.innerHTML = '<div class="choice-tools"><input type="search"><button type="button" aria-pressed="false">選択中のみ</button><output></output></div><div class="choice-items"></div><p hidden></p>';
+    const search = panel.querySelector("input");
+    const chosen = panel.querySelector("button");
+    const count = panel.querySelector("output");
+    const items = panel.querySelector(".choice-items");
+    const empty = panel.querySelector("p");
+    search.placeholder = title + "を検索";
+    search.setAttribute("aria-label", search.placeholder);
+    search.addEventListener("keydown", event => {
+        if (event.key === "Enter") event.preventDefault();
+    });
+    const verbs = {add: "追加", change: "変更", delete: "削除", view: "閲覧"};
+    const names = new Map(Object.entries({
+        "Admin Interface": "表示設定", Theme: "テーマ", asset: "添付ファイル", authenticator: "認証情報",
+        "google binding": "Google連携", "home image preview": "トップ画像プレビュー",
+        "image preparation failure": "画像準備エラー", "mail challenge": "メール認証",
+        "map preview": "マッププレビュー", "media deletion": "メディア削除",
+        "media import job": "メディア取込処理", "portal layout settings": "レイアウト設定",
+        "presentation audio job": "音声生成処理", "request limit": "リクエスト制限",
+        "trusted browser": "信頼済みブラウザー", "video upload": "動画アップロード"
+    }));
+    let choices = [];
+    function update() {
+        const query = search.value.trim().toLowerCase();
+        const only = chosen.getAttribute("aria-pressed") === "true";
+        let visible = 0;
+        for (const {option, box, row, text} of choices) {
+            box.checked = option.selected;
+            row.hidden = (only && !option.selected) || !text.includes(query);
+            if (!row.hidden) visible++;
+        }
+        count.textContent = select.selectedOptions.length + "件選択中";
+        empty.hidden = visible !== 0;
+        empty.textContent = choices.length ? "条件に一致する項目はありません" : title + "がありません";
+        search.hidden = chosen.hidden = choices.length < 2;
+    }
+    function build() {
+        items.replaceChildren();
+        choices = Array.from(select.options, option => {
+            const row = document.createElement("label");
+            const box = document.createElement("input");
+            box.type = "checkbox";
+            box.disabled = option.disabled;
+            let text = option.text;
+            if (permissions) {
+                const parts = text.split(" | ");
+                const match = parts[2]?.match(/^Can (add|change|delete|view) /);
+                if (match && parts.length === 3) {
+                    text = parts.slice(0, 2).map(part => names.get(part) || part).join(" › ") + " ／ " + verbs[match[1]];
+                }
+            }
+            row.append(box, document.createTextNode(text));
+            items.append(row);
+            box.addEventListener("change", () => {
+                option.selected = box.checked;
+                select.dispatchEvent(new Event("change", {bubbles: true}));
+            });
+            return {option, box, row, text: (text + " " + option.text).toLowerCase()};
+        });
+        update();
+    }
+    build();
+    search.addEventListener("input", update);
+    chosen.addEventListener("click", () => {
+        chosen.setAttribute("aria-pressed", String(chosen.getAttribute("aria-pressed") !== "true"));
+        update();
+    });
+    select.addEventListener("change", update);
+    select.form?.addEventListener("reset", () => setTimeout(update));
+    window.addEventListener("pageshow", update);
+    new MutationObserver(build).observe(select, {childList: true, subtree: true, characterData: true});
+    select.after(panel);
+    select.classList.remove("selectfilter", "selectfilterstacked");
+    select.hidden = true;
+    if (label) label.textContent = title;
+    if (help) help.textContent = permissions ? "チェックした権限が保存時に付与されます。" : "所属グループの権限も適用されます。";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    for (const select of document.querySelectorAll('body.app-auth #content select[multiple]:is(#id_groups,#id_permissions,#id_user_permissions):not(:disabled)')) {
+        setupStudioChoices(select);
+    }
+    for (const node of document.querySelectorAll("#content > h1, .object-tools a.addlink, .breadcrumbs a")) {
+        if (!node.childElementCount) node.textContent = node.textContent.trim().replace(/\s+を(追加|変更)$/, "を$1");
+    }
+    const history = document.getElementById("change-history");
+    if (history) {
+        const message = history.querySelector(":scope > p");
+        if (message?.textContent.includes("変更履歴がありません")) message.textContent = "まだ変更履歴はありません。";
+    }
+    for (const link of document.querySelectorAll("body.delete-confirmation #content .cancel-link")) link.textContent = "キャンセル";
+    for (const img of document.querySelectorAll('#result_list tbody img[src*="/icon-"][alt]')) {
+        if (!/^(True|False|Unknown)$/.test(img.alt)) continue;
+        const badge = document.createElement("span");
+        badge.className = "studio-boolean" + (img.alt === "True" ? " enabled" : "");
+        badge.textContent = img.alt === "Unknown" ? "未設定" : img.alt === "True" ? "あり" : "なし";
+        img.replaceWith(badge);
+    }
+});

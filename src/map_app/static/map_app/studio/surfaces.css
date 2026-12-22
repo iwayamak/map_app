@@ -303,3 +303,43 @@ body #content #location_form #geocoding-status {
 #content #changelist #changelist-form .actions button.selection-delete:disabled {
     background: #e5ebea; color: #52636c; border-color: #c7d7d5; cursor: not-allowed; opacity: 1;
 }
+
+/* Accessible single-step permission selection on both narrow and wide screens. */
+body.app-auth #content :is(#id_groups,#id_permissions,#id_user_permissions)[hidden],
+#content .studio-choices [hidden] { display: none !important }
+#content .studio-choices {
+    flex: 1 1 540px; min-width: 0; width: 100%; max-width: 100%;
+    background: white; border: 1px solid #cadad8; border-radius: 16px; overflow: hidden;
+    box-sizing: border-box; color: #18272d;
+}
+#content .studio-choices .choice-tools {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding: 12px; background: #edf5f3; font-size: 13px;
+}
+#content .studio-choices .choice-tools input[type=search] {
+    margin: 0; padding: 0 14px; flex: 1 1 180px; width: 100%; min-width: 0;
+    border-radius: 24px; height: 44px; background: white; border: 1px solid #becfce; color: #17202a; font-size: 16px;
+}
+#content .studio-choices .choice-tools button {
+    background: white; color: #173f44; border: 1px solid #c7d7d5; border-radius: 24px;
+    min-height: 44px; padding: 0 14px; font-size: 14px; cursor: pointer;
+}
+#content .studio-choices .choice-tools button[aria-pressed=true] { background: #173f44; color: white }
+#content .studio-choices .choice-items {
+    display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr));
+    max-height: min(46vh,420px); overflow: auto; padding: 4px;
+}
+#content .studio-choices .choice-items label {
+    display: flex; align-items: center; gap: 10px; float: none; width: auto; min-width: 0;
+    padding: 10px 12px; box-sizing: border-box; min-height: 46px; margin: 0;
+    border-radius: 10px; color: #18373b; font-size: 14px; font-weight: 400;
+    line-height: 1.55; overflow-wrap: anywhere; white-space: normal; cursor: pointer;
+}
+#content .studio-choices label:has(:checked) { background: #def2ed }
+#content .studio-choices label:is(:hover,:focus-within) { background: #edf5f3 }
+#content .studio-choices .choice-items input[type=checkbox] { margin: 0; width: 18px; height: 18px; flex: none; accent-color: #116b72 }
+#content .studio-choices p { margin: 0; padding: 14px; font-size: 14px }
+#content #result_list .studio-boolean { display: inline-block; padding: 4px 12px; border-radius: 20px; background: #eef2f2; color: #485c66; font-size: 13px; white-space: nowrap }
+#content #result_list .studio-boolean.enabled { background: #d9f2ea; color: #105e54 }
+#content #change-history > p { font-size: 14px; background: white; padding: 22px; border-radius: 16px; color: #485c66 }
+#content #change-history table :is(td,th), #content .help li { font-size: 14px; line-height: 1.6 }

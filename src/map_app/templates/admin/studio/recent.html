@@ -21,7 +21,7 @@
               <div class="admin-dashboard-card admin-model-card admin-recent-card">
             {% endif %}
                 <div>
-                  <p>{% if entry.is_addition %}Added{% elif entry.is_change %}Changed{% elif entry.is_deletion %}Deleted{% else %}Activity{% endif %}</p>
+                  <p>{% if entry.is_addition %}追加{% elif entry.is_change %}変更{% elif entry.is_deletion %}削除{% else %}操作{% endif %}</p>
                   <h2>{{ entry.object_repr }}</h2>
                   <span>
                     {% if entry.content_type.model == "sitesettings" %}サイト設定{% elif entry.content_type %}{% filter capfirst %}{{ entry.content_type.name }}{% endfilter %}{% else %}{% translate 'Unknown content' %}{% endif %}

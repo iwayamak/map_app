@@ -19,6 +19,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const title = heading.textContent.trim().replace(/\s*で絞り込む$/, "");
             heading.textContent = title;
             select.setAttribute("aria-label", title);
+            if (select.options.length <= 1 && !select.value.replace(/^\?/, "") && !location.search) {
+                group.remove();
+                continue;
+            }
             // Keep long place/tag lists searchable via the native picker.
             if (select.options.length > 6 || ![...select.options].every(o => o.value.startsWith("?"))) continue;
             const tabs = document.createElement("div");
@@ -27,6 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 const link = document.createElement("a");
                 link.href = option.value;
                 link.textContent = option.textContent.trim();
+                if (link.textContent === "全て") link.textContent = "すべて";
+                if (link.textContent === "-" && option.value.includes("__isnull=True")) link.textContent = "未設定";
                 if (option.selected) link.setAttribute("aria-current", "true");
                 tabs.append(link);
             }
@@ -91,6 +97,8 @@ function compactVideoFilters(filter) {
     });
     const all = status.querySelector("select option");
     if (all) all.textContent = "すべての状態";
+    const firstTab = status.querySelector(".studio-options a");
+    if (firstTab) firstTab.textContent = "すべての状態";
     const reset = filter.querySelector("#changelist-filter-clear a");
     if (reset) {
         reset.closest("h3")?.remove();
