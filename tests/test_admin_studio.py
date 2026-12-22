@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from django.template import Context, Engine
 
-from map_app.admin_site_context import prepare_studio_cards, studio_for_host
+from map_app.admin_site_context import prepare_studio_cards, studio_account_links, studio_for_host
 
 
 class StudioTests(TestCase):
@@ -54,6 +54,16 @@ class StudioTests(TestCase):
         self.assertIn('/records/import-csv/', html)
         self.assertIn('/records/add/', html)
         self.assertNotIn("admin-dashboard-recent", html)
+
+    def test_allowed_account_sources(self):
+        for site in ("piano", "goshuin"):
+            sso = {"site": site, "issuer": "https://suu3.jp/admin/sso"}
+            links = studio_account_links(site, sso)
+            self.assertEqual(links["studio_account_url"], f"https://suu3.jp/admin/sso/?from_site={site}")
+            self.assertEqual(links["studio_password_url"], f"https://suu3.jp/admin/password_change/?from_site={site}")
+            self.assertFalse(studio_account_links(site, None))
+            self.assertFalse(studio_account_links(site, dict(sso, site="other")))
+        self.assertFalse(studio_account_links("other", {"site": "other"}))
 
     def test_account_panel_keeps_logout_on_the_map(self):
         root = Path(__file__).resolve().parents[1] / "src/map_app/templates"

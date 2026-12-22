@@ -45,6 +45,16 @@ def studio_for_host(host):
     return STUDIO_HOSTS.get(host.partition(":")[0].lower())
 
 
+def studio_account_links(site, sso):
+    if site not in STUDIO_HOSTS.values() or not sso or sso["site"] != site:
+        return {}
+    source = "?from_site=" + site
+    return {
+        "studio_account_url": sso["issuer"] + "/" + source,
+        "studio_password_url": sso["issuer"].removesuffix("/sso") + "/password_change/" + source,
+    }
+
+
 def hide_shared_admin_app_entries(app_list, app_label=None):
     app_list = [app for app in app_list if app.get("app_label") != "map_app"]
     if app_label == "map_app":
@@ -147,8 +157,8 @@ def install_admin_site_context(
             from django.contrib.admin.models import LogEntry
 
             sso = getattr(settings, "STUDIO_SSO", None)
-            if sso and sso["site"] == context["studio_site"] and context["has_permission"]:
-                context["studio_account_url"] = sso["issuer"] + "/"
+            if context["has_permission"]:
+                context.update(studio_account_links(context["studio_site"], sso))
 
             # Filter before slicing so test actions never displace real activity.
             context["studio_recent"] = (

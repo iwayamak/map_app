@@ -5,7 +5,7 @@
     <div class="studio-account-panel">
         <strong>{{ user.get_username }}</strong>
         <a href="{{ studio_account_url }}" referrerpolicy="no-referrer">メール認証・Google連携</a>
-        <a href="{{ password_url }}" referrerpolicy="no-referrer">パスワード変更</a>
+        <a href="{{ studio_password_url|default:password_url }}" referrerpolicy="no-referrer">パスワード変更</a>
         <form id="logout-form" method="post" action="{{ logout_url }}">
             {% csrf_token %}
             <button type="submit">ログアウト</button>

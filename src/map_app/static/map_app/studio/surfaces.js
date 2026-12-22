@@ -64,8 +64,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
     const captions = new Map(Object.entries({
-        "Admin Interface": "表示設定", Themes: "テーマ", "Theme を変更": "テーマの変更",
-        "Theme を追加": "テーマを追加", Environment: "環境", "Language chooser": "言語の選択",
+        "Admin Interface": "表示設定", Themes: "テーマ", "Themeを変更": "テーマの変更",
+        "Themeを追加": "テーマを追加", Environment: "環境", "Language chooser": "言語の選択",
         Logo: "ロゴ", Favicon: "ファビコン", Title: "タイトル", Header: "ヘッダー",
         "Breadcrumbs / Module headers": "パンくず・見出し", "Generic Links": "リンク",
         "Save Buttons": "保存ボタン", "Delete Buttons": "削除ボタン", "Navigation Bar": "ナビゲーション",

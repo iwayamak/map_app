@@ -3,10 +3,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const list = document.querySelector("body.change-list #changelist");
     const form = list?.querySelector(".changelist-form-container");
     if (!form) return;
+    const empty = list.querySelector(".video-admin-empty");
+    if (empty) empty.textContent = "動画はありません。";
     const bar = document.createElement("div");
     bar.className = "studio-actions";
     const tools = document.querySelector("#content-main .object-tools");
-    if (tools) bar.append(tools);
+
     for (const sort of list.querySelectorAll("#result_list th.sorted .sortoptions")) {
         sort.parentElement.querySelector(".text")?.after(sort);
     }
@@ -23,7 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 group.remove();
                 continue;
             }
-            // Keep long place/tag lists searchable via the native picker.
+            // Use short choice rows for account filters and video status.
+            if (!document.body.classList.contains("app-auth") && !group.querySelector('option[value*="processing_status__exact="]')) continue;
             if (select.options.length > 6 || ![...select.options].every(o => o.value.startsWith("?"))) continue;
             const tabs = document.createElement("div");
             tabs.className = "studio-options";
@@ -39,12 +42,14 @@ document.addEventListener("DOMContentLoaded", () => {
             group.append(tabs);
             group.classList.add("has-options");
         }
-        if (document.body.classList.contains("model-video")) compactVideoFilters(filter);
-        bar.append(filter);
+        installFilters(bar, filter);
     }
+    if (tools) bar.append(tools);
     const search = form.querySelector("#toolbar");
-    if (search) search.after(bar);
-    else form.prepend(bar);
+    if (search) {
+        search.after(bar);
+        if (!tools?.querySelector("li + li")) bar.prepend(search);
+    } else form.prepend(bar);
     list.classList.remove("filtered");
     list.classList.add("studio-list");
     const field = search?.querySelector("#searchbar");
@@ -54,27 +59,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-function compactVideoFilters(filter) {
+function installFilters(bar, filter) {
     const groups = [...filter.querySelectorAll(".list-filter-dropdown")];
     const status = groups.find(group => group.querySelector('option[value*="processing_status__exact="]'));
-    if (!status || groups.length < 2) return;
+    const options = groups.filter(group => group !== status);
+    // Keep video processing status directly accessible, including on phones.
+    if (status) {
+        const all = status.querySelector("select option");
+        if (all) all.textContent = "すべての状態";
+        const firstTab = status.querySelector(".studio-options a");
+        if (firstTab) firstTab.textContent = "すべての状態";
+        bar.append(status);
+    }
+    if (!options.length && !filter.querySelector("details, #changelist-filter-clear a, ul a")) {
+        filter.hidden = true;
+        return;
+    }
     const toggle = document.createElement("button");
     toggle.className = "studio-refine";
     toggle.type = "button";
-    const panel = document.createElement("div");
-    panel.id = "studio-video-filters";
+    const panel = filter;
     panel.hidden = true;
     toggle.setAttribute("aria-controls", panel.id);
     toggle.setAttribute("aria-expanded", "false");
     const chips = document.createElement("div");
     chips.className = "studio-active-filters";
-    for (const group of groups) {
-        if (group === status) continue;
+    for (const group of options) {
         const select = group.querySelector("select");
         if (!select) continue;
-        group.querySelector(".studio-options")?.remove();
-        group.classList.remove("has-options");
-        panel.append(group);
         if (select.selectedIndex <= 0 || !select.options[0].value.startsWith("?")) continue;
         const chip = document.createElement("a");
         chip.href = select.options[0].value;
@@ -83,22 +95,21 @@ function compactVideoFilters(filter) {
         chip.setAttribute("aria-label", label + " の条件を解除");
         chips.append(chip);
     }
-    toggle.textContent = chips.childElementCount ? "絞り込み (" + chips.childElementCount + ")" : "絞り込み";
+    toggle.textContent = chips.childElementCount ? "フィルター (" + chips.childElementCount + ")" : "フィルター";
     const show = open => {
         toggle.setAttribute("aria-expanded", String(open));
         panel.hidden = !open;
     };
     toggle.addEventListener("click", () => show(panel.hidden));
-    filter.addEventListener("keydown", event => {
+    document.addEventListener("click", event => {
+        if (!panel.hidden && !panel.contains(event.target) && !toggle.contains(event.target)) show(false);
+    });
+    document.addEventListener("keydown", event => {
         if (event.key === "Escape" && !panel.hidden) {
             show(false);
             toggle.focus();
         }
     });
-    const all = status.querySelector("select option");
-    if (all) all.textContent = "すべての状態";
-    const firstTab = status.querySelector(".studio-options a");
-    if (firstTab) firstTab.textContent = "すべての状態";
     const reset = filter.querySelector("#changelist-filter-clear a");
     if (reset) {
         reset.closest("h3")?.remove();
@@ -106,10 +117,10 @@ function compactVideoFilters(filter) {
         reset.classList.add("studio-reset");
         chips.append(reset);
     }
-    filter.classList.add("studio-video");
-    filter.prepend(status, toggle);
-    if (chips.childElementCount) filter.append(chips);
-    filter.append(panel);
+    // Leave the original selects and their query-string handlers intact.
+    bar.append(toggle);
+    if (chips.childElementCount) bar.append(chips);
+    bar.append(panel);
 }
 
 // Select2 creates a new search input on each open, including newly added rows.

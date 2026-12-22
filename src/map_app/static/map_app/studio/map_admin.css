@@ -184,17 +184,14 @@ body #content .studio-list :is(.changelist-form-container, #toolbar, .paginator,
     background:transparent; box-shadow:none; border:0; float:none;
 }
 body #content #changelist.studio-list #toolbar { padding:0; background:transparent }
-body #content #changelist.studio-list #toolbar input[type=submit] { background:#17202a }
 body #content .studio-actions, body #content .studio-list .object-tools,
 body #content .studio-list #changelist-filter, body #content .studio-options,
 body #content .studio-list .list-filter-dropdown, body #content .studio-list .toplinks {
     display:flex; flex-wrap:wrap; align-items:center; gap:8px;
 }
-body #content .studio-actions { margin:14px 0; gap:16px; padding:12px }
-body #content .studio-list .object-tools { margin:0; float:none; position:static }
+body #content .studio-actions { margin:12px 0 18px; gap:12px; padding:0 }
+body #content .studio-list .object-tools { margin:0 0 0 auto; justify-content:flex-end; float:none; position:static }
 body #content .studio-list .object-tools li:has(.addlink) { order:-1 }
-body #content .studio-list .object-tools li a.addlink { background:#2563eb }
-body #content .studio-list .object-tools li a.addlink:hover { background:#1d4ed8 }
 body #content .studio-list #changelist-filter {
     flex:1 1 320px; justify-content:flex-end; position:static; gap:12px 20px; overflow:visible;
 }
@@ -239,10 +236,8 @@ body #content .studio-list .paginator { padding:12px 4px; color:#52636c; font-si
 }
 @media(max-width:767px) {
     body #content .studio-actions { padding:0; gap:12px }
-    body #content .studio-list .object-tools { width:100% }
-    body #content .studio-list .object-tools li { flex:1 1 120px }
-    body #content .studio-list #changelist-filter { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
-    body #content .studio-list #changelist-filter .list-filter-dropdown { display:block }
+    body #content .studio-list .object-tools:has(li + li) { width:100% }
+    body #content .studio-list .object-tools:has(li + li) li { flex:1 1 120px }
     body #content .studio-list #changelist-filter .list-filter-dropdown h3 { margin-bottom:4px }
     body #content .studio-list .studio-options { display:none }
     body #content .studio-list #result_list tbody :is(th,td) { padding:10px 5px; white-space:normal; overflow-wrap:anywhere }
@@ -274,13 +269,13 @@ body #header #user-tools #toggle-nav-sidebar.studio-menu:hover { background:#fff
 }
 body #content #result_list thead tr th,
 body #content #result_list thead tr th.sorted {
-    background:#fff; color:#17202a; border:0; border-bottom:1px solid #d6e1df;
+    background:#e0eeec; color:#173f44; border:0; border-bottom:1px solid #d6e1df;
     padding:0 12px; height:52px; vertical-align:middle;
     font:800 14px/1.45 system-ui; letter-spacing:normal; text-transform:none;
 }
 body #content #result_list thead th .text,
 body #content #result_list thead th .text :is(a,span) {
-    background:transparent; color:#17202a; font:inherit; padding:0; margin:0;
+    background:transparent; color:inherit; font:inherit; padding:0; margin:0;
     text-decoration:none; white-space:nowrap;
 }
 body #content #result_list thead th .text a { display:flex; min-height:44px; align-items:center }
@@ -439,50 +434,37 @@ body #content #activitylog_form .inline-group .tabular .inline-deletelink { padd
     body.model-video #content #result_list .field-title { min-width:120px }
 }
 
-body #content .studio-list #changelist-filter.studio-video {
-    display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+body #content .studio-list #changelist-filter[hidden] { display:none }
+body #content .studio-list .studio-actions #changelist-filter:not([hidden]) {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));
+    flex:1 0 100%; order:3; padding:14px; gap:12px; border-radius:16px;
+    background:white; border:1px solid var(--border-color); box-sizing:border-box;
 }
-body #content .studio-list .studio-video .studio-options { gap:2px }
-body #content .studio-list .studio-video .studio-options a { min-height:36px; text-decoration:none }
-body #content .studio-video .studio-refine {
-    display:inline-flex; align-items:center; gap:12px; margin:0; min-height:42px;
-    padding:0 16px; border:1px solid #c9d7d6; border-radius:999px; box-shadow:none;
-    background:white; color:#173f44; font:800 13px system-ui;
+body #content .studio-actions #changelist-filter .list-filter-dropdown { display:block }
+body #content .studio-actions #changelist-filter select { width:100%; max-width:none; min-height:44px }
+body #content .studio-actions > .list-filter-dropdown { min-width:0; max-width:100% }
+body #content .studio-actions > .list-filter-dropdown h3 { position:absolute; clip-path:inset(50%) }
+body #content .studio-actions > .list-filter-dropdown select {
+    max-width:100%; min-height:44px; border-radius:12px; padding-inline:12px;
 }
-body #content .studio-video .studio-refine::after {
-    content:""; width:6px; height:6px; border:solid currentColor; border-width:0 2px 2px 0;
+body #content #changelist.studio-list :is(.studio-refine, .object-tools li a, #toolbar input[type=submit]) {
+    display:inline-flex; align-items:center; justify-content:center; gap:12px; margin:0;
+    min-height:44px !important; padding:0 16px; border:0; border-radius:999px;
+    box-shadow:none; background:#173f44; color:white; cursor:pointer; font:700 14px system-ui;
+}
+body #content #changelist.studio-list :is(.studio-refine, .object-tools li a, #toolbar input[type=submit]):hover,
+body #content #changelist.studio-list .studio-refine[aria-expanded=true] { background:#25686b }
+body #content .studio-refine::after {
+    content:""; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0;
     transform:translateY(-2px) rotate(45deg);
 }
-body #content .studio-video .studio-refine[aria-expanded=true] { background:#173f44; color:white }
-body #content .studio-video .studio-refine[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg) }
-body #content #studio-video-filters:not([hidden]) {
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));
-    flex:1 0 100%; padding:14px; gap:12px; border-radius:16px; background:white;
-    border:1px solid var(--border-color); box-sizing:border-box;
-}
-body #content .studio-list #changelist-filter #studio-video-filters .list-filter-dropdown {
-    display:grid; grid-template-columns:minmax(0,1fr); gap:6px;
-}
-body #content .studio-list #changelist-filter #studio-video-filters select { max-width:none }
-body #content .studio-active-filters { flex:1 0 100%; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px }
+body #content .studio-refine[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg) }
+body #content .studio-active-filters { order:2; flex:1 0 100%; display:flex; flex-wrap:wrap; gap:6px }
 body #content .studio-active-filters a {
-    background:#dcece9; border-radius:999px; color:#104e50; font:750 13px system-ui;
-    padding:8px 12px; text-decoration:none;
+    display:inline-flex; align-items:center; min-height:36px; padding:0 12px; background:#e0eeec;
+    color:#173f44; border-radius:20px; overflow-wrap:anywhere; font-size:13px;
 }
-@media(max-width:767px) {
-    body #content .studio-list #changelist-filter.studio-video > .list-filter-dropdown { flex:1 }
-    body #content .studio-list #changelist-filter.studio-video > .list-filter-dropdown h3 {
-        position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
-    }
-    body #content #studio-video-filters:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); padding:10px; gap:8px }
-    body #content .studio-active-filters { justify-content:flex-start }
-}
-body #content .studio-list #changelist-filter.studio-video button.studio-refine[aria-expanded=true] {
-    background:#173f44 !important; color:white !important;
-}
-body #content .studio-list #changelist-filter.studio-video .studio-active-filters a.studio-reset {
-    background:transparent; color:#52636c; text-decoration:underline;
-}
+body #content .studio-active-filters a.studio-reset { background:transparent; color:#52636c; text-decoration:underline }
 
 /* Select2 attaches its popup directly to body, outside the form. */
 body #content .select2-container--admin-autocomplete .select2-selection--single {
@@ -552,4 +534,18 @@ body > .select2-container--admin-autocomplete .select2-results :is(.select2-resu
     }
     body > .select2-container--admin-autocomplete.select2-container--open .select2-dropdown { width:100% !important }
     body > .select2-container--admin-autocomplete .select2-results .select2-results__option { min-height:48px; font-size:16px }
+}
+
+body.app-auth #content .studio-list .has-options > div:has(select) { display:none }
+body.app-auth #content .studio-list .has-options .studio-options { display:flex; gap:6px; margin-top:6px }
+body.app-auth #content .studio-list .studio-options a { min-height:36px; background:#e4f1ef; color:#173f44; text-decoration:none }
+body.app-auth #content .studio-list .studio-options a:is([aria-current],:hover,:focus-visible) { background:#173f44; color:white }
+body.app-auth #content .studio-actions #changelist-filter:not([hidden]) { grid-template-columns:1fr }
+
+body #content #changelist.studio-list .studio-actions > #toolbar {
+    flex:1 1 320px; max-width:620px; min-width:0; margin:0;
+}
+body #content #changelist.studio-list .studio-actions > #toolbar #changelist-search { width:100%; min-width:0 }
+@media(max-width:767px) {
+    body #content #changelist.studio-list .studio-actions > #toolbar { flex-basis:100%; max-width:none }
 }

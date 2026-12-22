@@ -188,7 +188,7 @@ body #content .studio-import input[type=file] { margin:10px 0 }
     body #content #changelist #result_list.studio-cards :is(thead,tbody),body #content #changelist #result_list.studio-cards {
         display:block; width:100%; min-width:0 !important;
     }
-    body #content #changelist #result_list.studio-cards thead tr { display:flex; overflow:auto }
+    body #content #changelist #result_list.studio-cards thead tr { display:flex; flex-wrap:wrap; align-items:center; overflow:auto; background:#e0eeec }
     body #content #changelist #result_list.studio-cards tbody tr { display:grid; padding:12px; gap:6px; border-bottom:1px solid var(--studio-edge) }
     body #content #changelist #result_list.studio-cards tbody :is(th,td) {
         display:flex; gap:10px; justify-content:space-between; min-width:0; width:auto; padding:3px; border:0; white-space:normal;

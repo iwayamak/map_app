@@ -182,6 +182,12 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const node of document.querySelectorAll("#content > h1, .object-tools a.addlink, .breadcrumbs a")) {
         if (!node.childElementCount) node.textContent = node.textContent.trim().replace(/\s+を(追加|変更)$/, "を$1");
     }
+    // Skip the app grouping only on model pages, as in the portal.
+    const group = document.querySelector(".breadcrumbs a:is([href='/admin/auth/'], [href='/admin/map_app/'], [href='/admin/admin_interface/'])");
+    if (group && group.nextSibling?.nodeType === Node.TEXT_NODE) {
+        group.nextSibling.data = group.nextSibling.data.replace(/^\s*›\s*/, "");
+        group.remove();
+    }
     const history = document.getElementById("change-history");
     if (history) {
         const message = history.querySelector(":scope > p");
