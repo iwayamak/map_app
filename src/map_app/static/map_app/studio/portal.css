@@ -1978,6 +1978,243 @@ html body #content .readonly button[name^="_generate_translation_"] + .help {
     overflow-wrap: anywhere;
 }
 
+/* Shared navigation. The foldable theme changes both table layout and
+   caption corners when it restores a collapsed section. */
+html body #main #nav-sidebar {
+    box-sizing: border-box;
+    flex: 0 0 330px;
+    padding: 22px 0;
+    margin-left: -330px;
+    left: -330px;
+}
+html body #main.shifted #nav-sidebar { margin-left: 0; left: 0 }
+@media (min-width: 1025px) {
+    html body #main.shifted #nav-sidebar + .content { max-width: calc(100% - 330px) !important }
+}
+@media (max-width: 1024px) {
+    html body #main #nav-sidebar { display: none }
+    html body #main #nav-sidebar + .content { max-width: 100%; width: 100% }
+}
+html body #main #nav-sidebar .module {
+    margin: 0 16px 18px;
+    padding: 0;
+    border-radius: 22px;
+    flex-shrink: 0;
+}
+html body #main #nav-sidebar .module table {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px;
+    margin: 0;
+    background: transparent;
+}
+html body #main #nav-sidebar .module table caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 59px;
+    padding: 8px 10px 8px 20px;
+    margin: 0 0 16px;
+    border: 0;
+    border-radius: 20px !important;
+    background: #173f44;
+    color: white;
+    font: var(--studio-heading) 18px/1.15 var(--studio-font);
+    text-transform: none;
+}
+html body #main #nav-sidebar .module.collapsed caption { margin-bottom: 0 }
+html body #main #nav-sidebar .module.collapsed tbody { display: none }
+html body #main #nav-sidebar .module caption:has(.studio-fold)::after { content: none !important }
+html body #main #nav-sidebar .module caption a.section {
+    flex: 1;
+    padding: 8px 0;
+    margin: 0;
+    min-width: 0;
+    font: inherit;
+    font-weight: var(--studio-heading) !important;
+    letter-spacing: -.04em;
+    text-decoration: none;
+    color: white;
+    overflow-wrap: anywhere;
+}
+html body #main #nav-sidebar .studio-fold {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    min-height: 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    box-shadow: none;
+    font: var(--studio-action) 20px/1 var(--studio-font);
+    cursor: pointer;
+}
+html body #main #nav-sidebar .studio-fold:hover { background: #ffffff24 }
+html body #main #nav-sidebar :is(th, th a) {
+    background-color: transparent;
+    border: none;
+    text-decoration: none;
+    font-weight: var(--studio-action) !important;
+    font-size: 15px;
+}
+html body #main #nav-sidebar th a { padding: 16px 20px; color: #116b72 }
+html body #main #nav-sidebar tr.current-model th { background: #d8eeea; box-shadow: inset 4px 0 #1f6f73 }
+html body #header #user-tools :is(.admin-header-action, #toggle-nav-sidebar.studio-menu) {
+    display: inline-flex;
+    position: static;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 32px;
+    height: auto;
+    margin: 0;
+    padding: 0 12px;
+    width: auto;
+    border-radius: 999px;
+    border: 1px solid #ffffff30;
+    box-shadow: none;
+    color: white;
+    background: #ffffff14;
+    font: var(--studio-action) 12px/1.4 var(--studio-font) !important;
+    text-decoration: none;
+    cursor: pointer;
+}
+html body #header #toggle-nav-sidebar.studio-menu::before,
+html body #header #toggle-nav-sidebar.studio-menu::after { content: none }
+html body #header #user-tools .admin-header-action:hover { background: #ffffff30 }
+@media(max-width:1024px) {
+    html body #header #user-tools #toggle-nav-sidebar.studio-menu { display: none !important }
+}
+
+/* Secondary labels in editors, analytics and status cards. */
+html body :is(#header, #content, #nav-sidebar, .breadcrumbs) :is(span, summary),
+html body :is(.breadcrumbs, #content .system-health-status-pill, #content .dup-choice-name) {
+    font-weight: var(--studio-action) !important;
+}
+html body #content :is(.system-health-mini-number, .system-health-ring span, .system-health-panel-head span),
+html body #header :is(.admin-brand-text strong, .pm-admin-header-text > span, .admin-brand-mark) {
+    font-weight: var(--studio-heading) !important;
+}
+html body #content :is(.admin-model-card span, .help span, .readonly span:not([class])) {
+    font-weight: var(--studio-text) !important;
+}
+
+/* Full-size text actions; icon tools and draggable controls keep their hit boxes. */
+html body #content :is(.button, .object-tools a, .submit-row a, .submit-row input[type=submit],
+    .actions button, .selector-chooseall, .selector-clearall, input[type=submit], .cancel-link,
+    .admin-card-toolbar-button, .admin-filter-toggle, .editor-actions button, .ka-actions a,
+    .editor-footer a, .studio-transfer a, .studio-refine, .geocoding-button, .add-row a,
+    .map-fields button, .map-pick-head button, .studio-create) {
+    box-sizing: border-box;
+    min-height: 42px !important;
+    height: auto;
+    border-radius: 999px !important;
+    font: var(--studio-action) 14px/1.4 var(--studio-font) !important;
+    text-decoration: none !important;
+}
+html body #content :is(.object-tools a, .add-row a, .ka-actions a, .editor-footer a, .submit-row a, a.cancel-link) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    background-image: none;
+}
+html body #content :is(.ka-actions a, .editor-footer a, .add-row a, .selector-chooseall, .selector-clearall) {
+    background: #e1f1ef;
+    color: #125b60;
+    border: 0;
+}
+html body #content :is(.ka-actions a.ka-delete, .editor-footer a.delete-record) { background: #fff1ef; color: #a1221a }
+html body #content :is(.admin-card-sort-tabs a, .photo-admin-tag-filter a, .studio-options a,
+    .studio-active-filters a, .admin-card-image, .related-widget-wrapper-link, .sortoptions a,
+    .portal-admin-date-quick-button, .studio-related, .emoji-picker-open, .studio-reset) {
+    text-decoration: none !important;
+}
+html body #content :is(.admin-card-sort-tabs a, .photo-admin-tag-filter a, .studio-options a,
+    .studio-active-filters a, .portal-admin-date-quick-button, .studio-related, .emoji-picker-open) {
+    box-sizing: border-box;
+    border-radius: 999px !important;
+    min-height: 36px;
+    font-size: 13px;
+}
+html body #content .related-widget-wrapper-link { align-self: center }
+html body #container :is(.breadcrumbs a, .help a, .readonly a, #change-history a, .file-upload a,
+    #result_list tbody th a:not(.button), .toplinks a, .presentation-file-current-link) {
+    color: #116b72;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+}
+html body #container :is(.breadcrumbs a, .help a, .readonly a, .file-upload a, .toplinks a):hover {
+    text-decoration-thickness: 2px;
+}
+html body :is(#header, #nav-sidebar, #content) :is(button, a, input):focus-visible {
+    outline: 3px solid #338f91;
+    outline-offset: 2px;
+}
+html body #nav-sidebar caption :focus-visible, html body #header :focus-visible { outline-color: white }
+@media(max-width:760px), (pointer:coarse) {
+    html body #content :is(.button, .object-tools a, .submit-row a, input[type=submit], .actions button,
+        .admin-card-toolbar-button, .editor-actions button, .ka-actions a, .editor-footer a, .studio-transfer a) {
+        min-height: 44px !important;
+    }
+}
+html body #main #nav-sidebar .module tbody tr th {
+    display: block;
+    box-sizing: border-box;
+    width: 100% !important;
+    padding: 0 !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+}
+html body #main #nav-sidebar .module tbody tr th a {
+    display: block;
+    padding: 16px 20px !important;
+    line-height: 1.5;
+    text-decoration: none;
+}
+html body #main #nav-sidebar .module tbody tr th a:focus-visible { outline-offset: -3px }
+html body #content .video-admin-card-fallback { font-weight: var(--studio-action) !important }
+html body #header #user-tools .theme-toggle { margin: 0; padding: 0; min-height: 32px; width: 32px }
+html body #content #Photo_tags-group .related-widget-wrapper { min-width: 0; display: flex; flex-wrap: wrap; gap: 6px }
+html body #content #Photo_tags-group .select2-container { flex: 1 1 120px; min-width: 0 !important; width: auto !important }
+@media(max-width: 760px) {
+    html body #content #Photo_tags-group :is(table, tbody, tr:not(.empty-form), td:not(.original)),
+    html body #content #changelist #result_list.studio-editable-list,
+    html body #content #changelist #result_list.studio-editable-list :is(thead, tbody) {
+        display: block;
+        box-sizing: border-box;
+        min-width: 0;
+        width: 100%;
+    }
+    html body #content #Photo_tags-group .original { display: none }
+    html body #content #Photo_tags-group thead { display: none }
+    html body #content #Photo_tags-group td.delete { text-align: right }
+    html body #content #changelist #result_list.studio-editable-list thead tr { display: flex; overflow-x: auto }
+    html body #content #changelist #result_list.studio-editable-list thead th { flex: none; white-space: nowrap }
+    html body #content #changelist #result_list.studio-editable-list tbody tr {
+        display: grid; gap: 6px; padding: 12px; grid-template-columns: minmax(0,1fr);
+        border-bottom: 1px solid #c7d7d5;
+    }
+    html body #content #changelist #result_list.studio-editable-list tbody :is(th, td) {
+        display: flex; align-items: center; justify-content: space-between;
+        width: auto; min-width: 0; padding: 4px; gap: 10px; border: 0;
+        white-space: normal; overflow-wrap: anywhere;
+    }
+    html body #content #changelist #result_list.studio-editable-list tbody [data-label]:not([data-label=""])::before {
+        content: attr(data-label); font-weight: var(--studio-action); color: #52636c; flex: none;
+    }
+    html body #content #result_list.studio-editable-list :is(select, input) { min-width: 0; max-width: 100%; box-sizing: border-box }
+}
+
 /* Native single-value controls only. Keep the language overlay, Select2,
    multi-select lists and Django's action controls out of this rule. */
 :is(
