@@ -7,6 +7,9 @@ document.addEventListener("DOMContentLoaded", () => {
     bar.className = "studio-actions";
     const tools = document.querySelector("#content-main .object-tools");
     if (tools) bar.append(tools);
+    for (const sort of list.querySelectorAll("#result_list th.sorted .sortoptions")) {
+        sort.parentElement.querySelector(".text")?.after(sort);
+    }
     const filter = list.querySelector("#changelist-filter");
     if (filter) {
         for (const group of filter.querySelectorAll(".list-filter-dropdown")) {
@@ -42,4 +45,19 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const link of list.querySelectorAll(".admin-delete-x")) {
         link.textContent = "削除";
     }
+});
+
+// Keep Django's persisted sidebar state and existing keyboard handler.
+document.addEventListener("DOMContentLoaded", () => {
+    const button = document.getElementById("toggle-nav-sidebar");
+    const links = document.querySelector("#header .admin-user-links");
+    if (!button || !links) return;
+    button.className = "admin-header-action studio-menu";
+    button.type = "button";
+    button.textContent = "メニュー";
+    button.setAttribute("aria-controls", "nav-sidebar");
+    const sync = () => button.setAttribute("aria-expanded", String(document.getElementById("main").classList.contains("shifted")));
+    sync();
+    button.addEventListener("click", sync);
+    links.prepend(button);
 });

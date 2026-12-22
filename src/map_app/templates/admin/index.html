@@ -2,12 +2,13 @@
 {% load i18n static %}
 
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/css/dashboard.css' %}">{% endblock %}
-{% block coltype %}colMS{% endblock %}
+{% block coltype %}{% if studio_site %}colM{% else %}colMS{% endif %}{% endblock %}
 {% block bodyclass %}{{ block.super }} dashboard{% endblock %}
 {% block nav-breadcrumbs %}{% endblock %}
 {% block nav-sidebar %}{% endblock %}
 
 {% block extrahead %}
+{% if studio_site %}<link rel="stylesheet" href="{% static 'map_app/studio/recent.css' %}">{% endif %}
 {{ block.super }}
 <style>
     #content-main {
@@ -102,10 +103,12 @@
           </div>
       </div>
   </div>
+  {% if studio_site %}{% include "admin/studio/recent.html" %}{% endif %}
 </div>
 {% endblock %}
 
 {% block sidebar %}
+{% if not studio_site %}
 <div id="content-related">
     <div class="module" id="recent-actions-module">
         <h2>{% translate 'Recent actions' %}</h2>
@@ -136,4 +139,5 @@
             {% endif %}
     </div>
 </div>
+{% endif %}
 {% endblock %}
