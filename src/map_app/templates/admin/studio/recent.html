@@ -1,0 +1,39 @@
+{% load i18n log %}
+  <section class="admin-dashboard-recent" aria-label="最近行った操作">
+    <header class="admin-dashboard-section-head">
+      <p>Recent Activity</p>
+      <h2>最近行った操作</h2>
+    </header>
+    {% get_admin_log 10 as admin_log for_user user %}
+    <div class="admin-dashboard-card-grid admin-dashboard-recent-grid">
+        {% if not admin_log %}
+          <div class="admin-dashboard-card admin-model-card">
+            <div>
+              <p>Activity Log</p>
+              <h2>まだ操作履歴はありません</h2>
+              <span>管理画面で追加や変更を行うと、ここに最近の操作が表示されます。</span>
+            </div>
+          </div>
+        {% else %}
+          {% for entry in admin_log %}
+            {% if entry.get_admin_url and not entry.is_deletion %}
+              <a class="admin-dashboard-card admin-model-card admin-dashboard-card-link admin-recent-card" href="{{ entry.get_admin_url }}">
+            {% else %}
+              <div class="admin-dashboard-card admin-model-card admin-recent-card">
+            {% endif %}
+                <div>
+                  <p>{% if entry.is_addition %}Added{% elif entry.is_change %}Changed{% elif entry.is_deletion %}Deleted{% else %}Activity{% endif %}</p>
+                  <h2>{{ entry.object_repr }}</h2>
+                  <span>
+                    {% if entry.content_type %}{% filter capfirst %}{{ entry.content_type.name }}{% endfilter %}{% else %}{% translate 'Unknown content' %}{% endif %}
+                  </span>
+                </div>
+            {% if entry.get_admin_url and not entry.is_deletion %}
+              </a>
+            {% else %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+    </div>
+  </section>
