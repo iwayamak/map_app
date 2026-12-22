@@ -14,16 +14,30 @@
     {% endfor %}
   </div>
   {% if app.app_label == 'map_app' %}
-    {% for model in app.models %}
-      {% if model.object_name == 'Location' or model.object_name == 'ActivityLog' %}
-      <div class="studio-transfer">
-        <strong>{{ model.name }}</strong>
-        {% if model.admin_url %}<a href="{{ model.admin_url }}export-csv/">CSV書き出し</a>{% endif %}
-        {% if model.admin_url and model.perms.add and model.perms.change %}<a href="{{ model.admin_url }}import-csv/">CSV取込</a>{% endif %}
-        {% if model.object_name == 'Location' and model.perms.change %}<a href="{% url 'admin:location_duplicates' %}">重複候補を確認</a>{% endif %}
-      </div>
-      {% endif %}
-    {% endfor %}
+    <div class="studio-transfers">
+      {% for model in app.models %}
+        {% if model.admin_url and model.object_name == 'Location' or model.admin_url and model.object_name == 'ActivityLog' %}
+          <section class="studio-transfer" aria-label="{{ model.name }}のデータ管理">
+            <h3>{{ model.name }}</h3>
+            <div>
+              <a href="{{ model.admin_url }}export-csv/" aria-label="{{ model.name }}のCSVをダウンロード">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                CSVをダウンロード
+              </a>
+              {% if model.perms.add and model.perms.change %}
+                <a href="{{ model.admin_url }}import-csv/" aria-label="{{ model.name }}にCSVを取り込む">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 16v4h16v-4"/></svg>
+                  CSVを取り込む
+                </a>
+              {% endif %}
+              {% if model.object_name == 'Location' and model.perms.change %}
+                <a class="studio-duplicates" href="{% url 'admin:location_duplicates' %}">重複候補を確認<span aria-hidden="true">→</span></a>
+              {% endif %}
+            </div>
+          </section>
+        {% endif %}
+      {% endfor %}
+    </div>
   {% endif %}
 </section>
 {% empty %}<p>利用できる管理項目がありません。</p>{% endfor %}
