@@ -237,3 +237,46 @@ body #content #Location_tags-group .field-tag .select2-container {
     body #content #Location_tags-group .tabular table { table-layout:fixed; width:100% !important }
     body #content #Location_tags-group .tabular thead th:last-child { width:100px }
 }
+
+/* The piano artwork occupies 831 of the original 1024 transparent pixels. */
+body #header #site-name img[data-piano-logo] {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    height: auto;
+    aspect-ratio: 1;
+}
+body #header #site-name img[data-piano-logo][src*="/susan.webp"] {
+    transform: translateY(3%) scale(1.23);
+}
+
+body #content #location_form .field-name .flex-container:has(#geocoding-wrapper) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center !important;
+    gap: 8px 14px;
+}
+body #content #location_form .field-name :is(label, #geocoding-status) { grid-column: 1 / -1 }
+body #content #location_form .field-name #id_name { margin: 0; height: 42px }
+body #content #location_form #geocoding-wrapper .geocoding-button {
+    box-sizing: border-box;
+    margin: 0;
+    height: 42px;
+    padding: 0 18px;
+}
+body #content #location_form #geocoding-status {
+    min-width: 0;
+    border-radius: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.5;
+}
+@media (max-width: 480px) {
+    body #content #location_form .field-name .flex-container:has(#geocoding-wrapper) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    body #content #location_form #geocoding-wrapper .geocoding-button { width: 100% }
+}

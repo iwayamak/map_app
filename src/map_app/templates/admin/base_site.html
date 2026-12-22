@@ -38,7 +38,7 @@
 <h1 id="site-name">
     <a href="{% url 'admin:index' %}">
         {% if admin_site_logo_url %}
-            <img src="{{ admin_site_logo_url }}" alt="ロゴ" class="pm-admin-header-logo">
+            <img src="{{ admin_site_logo_url }}" alt="ロゴ" class="pm-admin-header-logo"{% if studio_site == 'piano' %} data-piano-logo{% endif %}>
         {% else %}
             <span class="pm-admin-header-logo-emoji">{{ admin_header_logo_emoji|default:"🎹" }}</span>
         {% endif %}

@@ -79,6 +79,12 @@ document.addEventListener("DOMContentLoaded", () => {
 window.addEventListener("load", () => {
     const button = document.querySelector("#geocoding-wrapper .geocoding-button");
     if (button) {
+        // Keep long search feedback on a separate row without squeezing the input.
+        const status = document.getElementById("geocoding-status");
+        if (status) {
+            status.setAttribute("role", "status");
+            button.parentElement.after(status);
+        }
         button.removeAttribute("style");
         button.textContent = "座標を取得";
     }
