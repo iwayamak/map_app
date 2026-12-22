@@ -1911,6 +1911,73 @@ html body :is(button.button.default, .canvas-actions button,
     line-height: 1.4;
 }
 
+/* Shared with both map admins through sync_portal_admin.py.
+   Keep widget and icon fonts intact. Component CSS uses font shorthands
+   with ID selectors, so apply the weight scale independently of size. */
+html body {
+    --studio-text: 400;
+    --studio-action: 500;
+    --studio-heading: 600;
+    --studio-font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+    font-family: var(--studio-font) !important;
+    font-synthesis-weight: none;
+    font-weight: var(--studio-text);
+}
+html body :is(#content, #header, #nav-sidebar, .breadcrumbs, .select2-container)
+:is(p, li, td, dd, label, a, button, input, select, textarea, h1, h2, h3, h4, legend, th, dt, small, .help, .readonly) {
+    font-family: var(--studio-font) !important;
+}
+html body #content :is(p, li, td, dd, input, textarea, select, .help, .readonly, .description, .admin-model-card span, .admin-card-comment),
+html body #header .pm-admin-header-subtitle,
+html body .select2-container :is(.select2-selection__rendered, .select2-results__option) {
+    font-weight: var(--studio-text) !important;
+}
+html body :is(#content, #header, #nav-sidebar, .breadcrumbs)
+:is(a, button, .button, input[type="submit"], input[type="button"], input[type="reset"], label, legend, th, dt, .admin-card-badge, .admin-card-topline, .photo-admin-tag-list span, .admin-header-action),
+html body #content :is(.admin-model-card p, .admin-dashboard-section-head p, .admin-recent-card h2, .admin-card dt),
+html body input::file-selector-button {
+    font-weight: var(--studio-action) !important;
+}
+html body #content :is(h1, h2, h3, h4, strong, h1 a, h2 a, h3 a, h4 a, .inline-heading),
+html body #header #site-name a,
+html body #nav-sidebar caption a {
+    font-weight: var(--studio-heading) !important;
+}
+html body #content .admin-dashboard-recent .admin-recent-card h2 {
+    font-size: 14px;
+    font-weight: var(--studio-action) !important;
+    line-height: 1.45;
+    letter-spacing: normal;
+}
+html body #content .admin-dashboard-recent .admin-recent-card :is(p, span) {
+    font-size: 12px;
+    line-height: 1.45;
+    letter-spacing: .03em;
+}
+html body #content :is(a.button, .admin-card-actions a, .admin-dashboard-card-link, .object-tools a, .studio-create, .studio-transfer a),
+html body #header a.admin-header-action {
+    text-decoration: none !important;
+}
+html body #content .admin-card-actions a.button {
+    font-size: 14px;
+    line-height: 1.45;
+    letter-spacing: normal;
+}
+html body #content .admin-card :is(dt, dd) { font-size: 13px; line-height: 1.5 }
+html body #content .admin-card dl div { grid-template-columns: 5.5em minmax(0, 1fr) }
+html body #content .admin-card dt { white-space: nowrap }
+html body #content .readonly > div:has(> button[name^="_generate_translation_"]) {
+    flex-wrap: wrap !important;
+}
+html body #content .readonly button[name^="_generate_translation_"] {
+    min-width: min(100%, 260px) !important;
+    white-space: normal !important;
+}
+html body #content .readonly button[name^="_generate_translation_"] + .help {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+
 /* Native single-value controls only. Keep the language overlay, Select2,
    multi-select lists and Django's action controls out of this rule. */
 :is(
