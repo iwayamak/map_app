@@ -95,7 +95,6 @@ def install_admin_site_context(
         app_title = (terms.get("app_title") or app_title_default).strip()
         admin.site.site_header = f"{app_title} 管理画面"
         admin.site.site_title = app_title
-        admin.site.index_title = "ダッシュボード"
 
         location_model._meta.verbose_name = terms.get("admin_label_location", "場所")
         location_model._meta.verbose_name_plural = terms.get("admin_label_location", "場所")
@@ -163,6 +162,9 @@ def install_admin_site_context(
         else:
             settings_obj = getattr(request, "_map_app_site_settings", None)
         _apply_admin_labels(terms)
+        # Django captures these values before it builds the first app list.
+        context["site_title"] = admin.site.site_title
+        context["site_header"] = admin.site.site_header
         try:
             if settings_obj is None:
                 settings_obj = site_settings_model.load()
