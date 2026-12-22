@@ -3,7 +3,7 @@ import json
 import os
 import time
 from functools import lru_cache
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from uuid import UUID
 
 import requests
@@ -19,6 +19,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_variables
 from django.views.decorators.http import require_GET, require_POST
+from django.views.generic import RedirectView
 from joserfc.errors import JoseError
 
 
@@ -56,8 +57,14 @@ def start(request):
         target = "/admin/"
     if request.user.is_staff:
         return HttpResponseRedirect(target)
-    request.session["studio_next"] = [target, time.time() + 600]
-    return client().authorize_redirect(request, settings.STUDIO_SSO["origin"] + "/admin/sso/callback/")
+    response = client().authorize_redirect(request, settings.STUDIO_SSO["origin"] + "/admin/sso/callback/")
+    # Bind the destination to the corresponding Authlib flow, even across tabs.
+    state = parse_qs(urlsplit(response["Location"]).query)["state"][0]
+    now = time.time()
+    pending = {k: v for k, v in request.session.get("studio_targets", {}).items() if v[1] > now}
+    request.session["studio_targets"] = dict(list(pending.items())[-4:] + [(state, [target, now + 600])])
+    response["Referrer-Policy"] = "no-referrer"
+    return response
 
 
 def allowed_user(claims):
@@ -87,9 +94,11 @@ def check_portal(ticket, action="check"):
 @require_GET
 @sensitive_variables()
 def callback(request):
-    target, expires = request.session.pop("studio_next", (None, 0))
+    pending = request.session.get("studio_targets", {})
+    target, expires = pending.pop(request.GET.get("state"), (None, 0))
+    request.session["studio_targets"] = pending
     if not target or time.time() >= expires or request.user.is_authenticated:
-        return HttpResponse("管理画面からログインをやり直してください。", status=400)
+        return HttpResponse('確認の有効時間が切れました。<a href="/admin/">管理画面に戻る</a>', status=400)
     try:
         tokens = client().authorize_access_token(request, leeway=10)
         claims = tokens["userinfo"]
@@ -101,7 +110,7 @@ def callback(request):
                 request.session["studio_ticket"] = ticket
                 return HttpResponseRedirect(target)
     except (AuthlibBaseError, OAuthError, JoseError, KeyError, ValueError, requests.RequestException):
-        return HttpResponse("認証を確認できませんでした。もう一度お試しください。", status=400)
+        return HttpResponse('認証を確認できませんでした。<a href="/admin/">ログインをやり直す</a>', status=400)
     return HttpResponse("このマップに紐づいた有効な管理者がいません。", status=403)
 
 
@@ -137,7 +146,15 @@ class VerifiedSession:
                     valid = request.path_info == "/admin/logout/"
             if not valid:
                 logout(request)
-        return self.get_response(request)
+        response = self.get_response(request)
+        if request.path_info.startswith("/admin/sso/"):
+            response["Referrer-Policy"] = "no-referrer"
+        return response
 
 
-routes = [path("admin/login/", start), path("admin/sso/callback/", callback), path("admin/logout/", sign_out)]
+routes = [
+    path("admin/login/", start),
+    path("admin/sso/callback/", callback),
+    path("admin/logout/", sign_out),
+    path("admin/password_change/", RedirectView.as_view(url="https://suu3.jp/admin/password_change/")),
+]
