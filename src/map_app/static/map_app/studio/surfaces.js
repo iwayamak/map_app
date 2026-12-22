@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const list = document.querySelector("#changelist");
     if (list && !list.querySelector("#result_list, .errornote, .video-admin-card") &&
         list.querySelector(".paginator") && !list.querySelector(".results tbody tr")) {
+        list.querySelector(".video-admin-empty")?.remove();
         const empty = document.createElement("p");
         empty.className = "studio-empty";
         empty.textContent = location.search ? "条件に一致するデータはありません。" : "まだデータがありません。";
