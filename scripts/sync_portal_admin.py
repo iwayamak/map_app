@@ -8,7 +8,7 @@ out = root / "src/map_app/static/map_app/studio"
 assets = portal / "static/portal"
 tokens = (portal / "templates/portal/includes/control_tokens.html").read_text()
 styles = [tokens.split("<style>")[1].split("</style>")[0]]
-for part in "core nav changelists tables controls responsive accessibility".split():
+for part in "core nav changelists tables controls responsive accessibility typography".split():
     css = (assets / f"admin/css/admin_{part}.css").read_text()
     if part == "core":
         # Portal's default light palette must also win against saved Django themes.
