@@ -261,7 +261,11 @@ def build_location_admin(
                 except (KeyError, TypeError) as exc:
                     messages.error(request, f"CSV列の形式が不正です: {exc}")
                 return redirect("..")
-            return render(request, "admin/csv_import.html")
+            return render(request, "admin/csv_import.html", {
+                **self.admin_site.each_context(request),
+                "opts": self.model._meta,
+                "title": f"{self.model._meta.verbose_name}のCSV取込",
+            })
 
         def save_related(self, request, form, formsets, change):
             super().save_related(request, form, formsets, change)

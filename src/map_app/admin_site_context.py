@@ -10,6 +10,37 @@ STUDIO_HOSTS = {
 }
 
 
+STUDIO_CARDS = {
+    "Location": ("Places", "所在地・写真・タグの管理"),
+    "Tag": ("Tags", "場所の分類と表示順"),
+    "ActivityLog": ("Records", "日付・場所・記録内容の管理"),
+    "ActivityItem": ("Items", "記録で選択する項目の管理"),
+    "Video": ("Videos", "アップロード・公開・おすすめ設定"),
+    "SiteSettings": ("Settings", "サイト名・ロゴ・表示設定"),
+    "DomainFieldDefinition": ("Fields", "場所や記録に追加する入力項目"),
+    "User": ("Users", "アカウントと利用権限"),
+    "Group": ("Groups", "グループごとの権限設定"),
+    "Theme": ("Theme", "管理画面のテーマ設定"),
+}
+
+
+def prepare_studio_cards(app_list):
+    """Decorate the permission-filtered apps without generating new destinations."""
+    order = ("ActivityLog", "Location", "Video", "ActivityItem", "Tag", "DomainFieldDefinition", "SiteSettings")
+    priority = {name: i for i, name in enumerate(order)}
+    for app in app_list:
+        if app["app_label"] == "map_app":
+            app["models"].sort(key=lambda m: priority.get(m["object_name"], len(priority)))
+        if app["app_label"] == "admin_interface":
+            app["name"] = "表示設定"
+        for model in app["models"]:
+            key = model["object_name"]
+            if key == "Theme":
+                model["name"] = "テーマ"
+            model["kicker"], model["description"] = STUDIO_CARDS.get(key, (key, ""))
+    app_list.sort(key=lambda app: app["app_label"] != "map_app")
+
+
 def studio_for_host(host):
     return STUDIO_HOSTS.get(host.partition(":")[0].lower())
 
@@ -97,6 +128,9 @@ def install_admin_site_context(
             "Video": terms.get("admin_label_video", "動画"),
             "SiteSettings": terms.get("admin_label_site_settings", site_settings_verbose_default),
         }
+
+        if studio_for_host(request.get_host()):
+            prepare_studio_cards(app_list)
 
         for app in app_list:
             if app.get("app_label") not in {"map_app", "piano_map"}:

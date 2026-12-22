@@ -3,7 +3,7 @@
 
 {% block extrahead %}
 {{ block.super }}
-<style>
+{% if not studio_site %}<style>
     .import-form {
         max-width: 600px;
         margin: 40px auto;
@@ -84,10 +84,31 @@
         font-family: monospace;
         white-space: pre;
     }
-</style>
+</style>{% endif %}
 {% endblock %}
 
 {% block content %}
+{% if studio_site %}
+<form method="post" enctype="multipart/form-data" class="studio-import">
+    {% csrf_token %}
+    <label for="csv_file">CSVファイル（UTF-8）</label>
+    <input type="file" name="csv_file" id="csv_file" accept=".csv" required>
+    <h2>データの記入例</h2>
+    {% if opts.model_name == 'location' %}
+    <pre>場所名,緯度,経度
+上野駅,35.713768,139.777254</pre>
+    <p>同じ名前の場所がある場合は座標を更新します。</p>
+    {% else %}
+    <pre>場所名,記録日,記録時刻,項目名
+上野駅,2024-01-15,14:30,項目A</pre>
+    <p>場所を先に登録してから取り込んでください。</p>
+    {% endif %}
+    <div class="submit-row">
+        <a href="../">キャンセル</a>
+        <input type="submit" class="default" value="取り込む">
+    </div>
+</form>
+{% else %}
 <div class="import-form">
     <h1>📥 CSVインポート</h1>
 
@@ -124,4 +145,5 @@
         </div>
     </div>
 </div>
+{% endif %}
 {% endblock %}

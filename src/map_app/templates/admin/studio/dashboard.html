@@ -1,0 +1,30 @@
+{% for app in app_list %}
+<section class="studio-section">
+  <h2>{{ app.name }}</h2>
+  <div class="admin-dashboard-card-grid">
+    {% for model in app.models %}
+    <article class="admin-dashboard-card admin-model-card">
+      <div>
+        <p>{{ model.kicker }}</p>
+        <h2>{% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}{{ model.name }}{% endif %}</h2>
+        <span>{{ model.description }}</span>
+      </div>
+      {% if model.add_url %}<a class="studio-create" href="{{ model.add_url }}" aria-label="{{ model.name }}を追加">追加</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% if app.app_label == 'map_app' %}
+    {% for model in app.models %}
+      {% if model.object_name == 'Location' or model.object_name == 'ActivityLog' %}
+      <div class="studio-transfer">
+        <strong>{{ model.name }}</strong>
+        {% if model.admin_url %}<a href="{{ model.admin_url }}export-csv/">CSV書き出し</a>{% endif %}
+        {% if model.admin_url and model.perms.add and model.perms.change %}<a href="{{ model.admin_url }}import-csv/">CSV取込</a>{% endif %}
+        {% if model.object_name == 'Location' and model.perms.change %}<a href="{% url 'admin:location_duplicates' %}">重複候補を確認</a>{% endif %}
+      </div>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</section>
+{% empty %}<p>利用できる管理項目がありません。</p>{% endfor %}
+{% if not app_label %}{% include "admin/studio/recent.html" %}{% endif %}

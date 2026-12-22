@@ -1,0 +1,12 @@
+{% extends "admin/delete_confirmation.html" %}
+{% block delete_confirm %}
+  {% if studio_site %}
+    <p>{{ object_name }}「{{ object }}」と以下の関連項目を削除します。この操作は取り消せません。</p>
+    {% include "admin/includes/object_delete_summary.html" %}
+    <h2>削除される項目</h2>
+    <ul id="deleted-objects">{{ deleted_objects|unordered_list }}</ul>
+    {% include "admin/studio/delete_form.html" %}
+  {% else %}
+    {{ block.super }}
+  {% endif %}
+{% endblock %}

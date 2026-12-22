@@ -299,6 +299,10 @@ def build_activity_log_admin(
 
                 return redirect("..")
 
-            return render(request, "admin/csv_import.html")
+            return render(request, "admin/csv_import.html", {
+                **self.admin_site.each_context(request),
+                "opts": self.model._meta,
+                "title": f"{self.model._meta.verbose_name}のCSV取込",
+            })
 
     return ActivityLogAdmin

@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from django.template import Context, Engine
 
-from map_app.admin_site_context import studio_for_host
+from map_app.admin_site_context import prepare_studio_cards, studio_for_host
 
 
 class StudioTests(TestCase):
@@ -21,3 +21,36 @@ class StudioTests(TestCase):
             self.assertEqual(html.count('aria-current="true"'), 1)
             self.assertIn(f'https://{site}.suu3.jp/admin/" referrerpolicy="no-referrer" aria-current', html)
             self.assertIn('href="https://suu3.jp/admin/"', html)
+
+    def test_cards_preserve_permissions_labels_and_unknown_models(self):
+        models = [
+            {"object_name": "Other", "name": "その他"},
+            {"object_name": "ActivityLog", "name": "参拝記録", "admin_url": "/records/", "add_url": None},
+        ]
+        apps = [
+            {"app_label": "auth", "models": [{"object_name": "User"}]},
+            {"app_label": "map_app", "models": models},
+        ]
+        prepare_studio_cards(apps)
+        self.assertEqual(apps[0]["app_label"], "map_app")
+        self.assertEqual([m["name"] for m in models], ["参拝記録", "その他"])
+        self.assertEqual(models[0]["kicker"], "Records")
+        self.assertIsNone(models[0]["add_url"])
+        self.assertEqual(models[1]["description"], "")
+        self.assertEqual(len(apps[1]["models"]), 1)
+
+    def test_dashboard_respects_read_only_access_and_app_scope(self):
+        root = Path(__file__).resolve().parents[1] / "src/map_app/templates"
+        dashboard = Engine(dirs=[str(root)]).get_template("admin/studio/dashboard.html")
+        model = {"object_name": "ActivityLog", "admin_url": "/records/", "name": "演奏記録"}
+        app = {"app_label": "map_app", "models": [model]}
+        context = Context({"app_label": "map_app", "app_list": [app]})
+        html = dashboard.render(context)
+        self.assertIn('/records/export-csv/', html)
+        self.assertNotIn('import-csv/', html)
+        self.assertNotIn('studio-create', html)
+        model.update(perms={"add": True, "change": True}, add_url="/records/add/")
+        html = dashboard.render(context)
+        self.assertIn('/records/import-csv/', html)
+        self.assertIn('/records/add/', html)
+        self.assertNotIn("admin-dashboard-recent", html)
