@@ -24,6 +24,9 @@
     {% if has_permission and not is_popup %}
         <link rel="stylesheet" href="{% static 'map_app/studio/switcher.css' %}">
         <script defer src="{% static 'map_app/studio/switcher.js' %}"></script>
+        {% if studio_account_url %}
+            <link rel="stylesheet" href="{% static 'map_app/studio/account.css' %}">
+        {% endif %}
     {% endif %}
 {% endif %}
 <script>document.documentElement.dataset.loadingStyle = "{{ admin_loading_spinner_style|default:'simple_ring'|escapejs }}";</script>
@@ -65,13 +68,19 @@
         {% if site_url %}
             <a class="admin-header-action admin-site-link" href="{{ site_url }}">サイトを表示</a>
         {% endif %}
-        {% if user.has_usable_password %}
-            <a class="admin-header-action admin-password-link" href="{% url 'admin:password_change' %}">パスワード変更</a>
+        {% if studio_account_url and not is_popup %}
+            {% url 'admin:password_change' as password_url %}
+            {% url 'admin:logout' as logout_url %}
+            {% include "admin/studio/account.html" %}
+        {% else %}
+            {% if user.has_usable_password %}
+                <a class="admin-header-action admin-password-link" href="{% url 'admin:password_change' %}">パスワード変更</a>
+            {% endif %}
+            <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+                {% csrf_token %}
+                <button class="admin-header-action" type="submit">ログアウト</button>
+            </form>
         {% endif %}
-        <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
-            {% csrf_token %}
-            <button class="admin-header-action" type="submit">ログアウト</button>
-        </form>
     </div>
 {% else %}{{ block.super }}{% endif %}
 {% endblock %}

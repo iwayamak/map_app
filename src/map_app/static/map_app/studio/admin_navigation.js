@@ -71,3 +71,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     table.classList.add("studio-editable-list");
 });
+
+const studioAccount = document.querySelector("#header details.studio-account");
+if (studioAccount) {
+    const closeOutside = event => {
+        if (studioAccount.open && !studioAccount.contains(event.target)) studioAccount.open = false;
+    };
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    studioAccount.addEventListener("keydown", event => {
+        if (event.key === "Escape" && studioAccount.open) {
+            studioAccount.open = false;
+            studioAccount.querySelector("summary").focus();
+        }
+    });
+}

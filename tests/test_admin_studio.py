@@ -54,3 +54,21 @@ class StudioTests(TestCase):
         self.assertIn('/records/import-csv/', html)
         self.assertIn('/records/add/', html)
         self.assertNotIn("admin-dashboard-recent", html)
+
+    def test_account_panel_keeps_logout_on_the_map(self):
+        root = Path(__file__).resolve().parents[1] / "src/map_app/templates"
+        panel = Engine(dirs=[str(root)]).get_template("admin/studio/account.html")
+        html = panel.render(Context({
+            "studio_account_url": "https://suu3.jp/admin/sso/",
+            "password_url": "/admin/password_change/",
+            "logout_url": "/admin/logout/",
+            "user": {"get_username": "<operator>"},
+            "csrf_token": "test-token",
+        }))
+        self.assertIn("&lt;operator&gt;", html)
+        self.assertIn('href="https://suu3.jp/admin/sso/"', html)
+        self.assertIn('href="/admin/password_change/"', html)
+        self.assertIn('method="post" action="/admin/logout/"', html)
+        self.assertIn('name="csrfmiddlewaretoken"', html)
+        self.assertLess(html.index("メール認証・Google連携"), html.index("パスワード変更"))
+        self.assertLess(html.index("パスワード変更"), html.index("ログアウト"))

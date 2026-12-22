@@ -146,6 +146,10 @@ def install_admin_site_context(
         if context["studio_site"] and request.user.is_authenticated:
             from django.contrib.admin.models import LogEntry
 
+            sso = getattr(settings, "STUDIO_SSO", None)
+            if sso and sso["site"] == context["studio_site"] and context["has_permission"]:
+                context["studio_account_url"] = sso["issuer"] + "/"
+
             # Filter before slicing so test actions never displace real activity.
             context["studio_recent"] = (
                 LogEntry.objects.filter(user_id=request.user.pk)
