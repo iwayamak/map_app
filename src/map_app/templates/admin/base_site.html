@@ -9,9 +9,11 @@
 
 {% block extrahead %}
 {{ block.super }}
-{% if studio_site and not is_popup %}
+{% if studio_site %}
+    <link rel="stylesheet" href="{% static 'map_app/studio/portal.css' %}">
+    <script defer src="{% static 'map_app/studio/map_list.js' %}"></script>
     <link rel="stylesheet" href="{% static 'map_app/studio/map_admin.css' %}">
-    {% if has_permission %}
+    {% if has_permission and not is_popup %}
         <link rel="stylesheet" href="{% static 'map_app/studio/switcher.css' %}">
         <script defer src="{% static 'map_app/studio/switcher.js' %}"></script>
     {% endif %}
@@ -45,4 +47,31 @@
 {% if studio_site and has_permission and not is_popup %}
     {% include "admin/studio/switcher.html" with current=studio_site only %}
 {% endif %}
+{% endblock %}
+
+{% block welcome-msg %}{% if not studio_site %}{{ block.super }}{% endif %}{% endblock %}
+
+{% block userlinks %}
+{% if studio_site %}
+    <div class="admin-user-links">
+        {% if site_url %}
+            <a class="admin-header-action admin-site-link" href="{{ site_url }}">サイトを表示</a>
+        {% endif %}
+        {% if user.has_usable_password %}
+            <a class="admin-header-action admin-password-link" href="{% url 'admin:password_change' %}">パスワード変更</a>
+        {% endif %}
+        <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+            {% csrf_token %}
+            <button class="admin-header-action" type="submit">ログアウト</button>
+        </form>
+    </div>
+{% else %}{{ block.super }}{% endif %}
+{% endblock %}
+
+{% block content_title %}
+    {% if studio_site and cl and not is_popup %}
+        <h1>{{ cl.opts.verbose_name_plural|capfirst }}</h1>
+    {% else %}
+        {{ block.super }}
+    {% endif %}
 {% endblock %}

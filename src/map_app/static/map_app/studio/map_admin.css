@@ -2,7 +2,7 @@
    widgets, formsets, theme controls, CSV actions and collapsible app lists. */
 :root body, :root body.admin-interface {
     --studio-paper:#fff;
-    --studio-ink:#172d34;
+    --studio-ink:#17202a;
     --studio-link:#1f6f73;
     --studio-edge:#173f441c;
     --studio-wash:#eef3f2;
@@ -24,7 +24,7 @@
     --pm-header-title-size-mobile:15px;
     --pm-header-subtitle-size:11px;
     --pm-header-subtitle-size-mobile:10px;
-    --body-bg:var(--studio-paper);
+    --body-bg:var(--studio-wash);
     --body-fg:var(--studio-ink);
     --link-fg:var(--studio-link);
     --primary:#1f6f73;
@@ -34,16 +34,6 @@
     --object-tools-bg:#173f44;
     font-family:system-ui,-apple-system,sans-serif;
     background:var(--studio-wash); color:var(--studio-ink);
-}
-html[data-theme=dark] body, html[data-theme=dark] body.admin-interface {
-    --studio-paper:#15292d; --studio-ink:#ecf5f4; --studio-link:#8edccc;
-    --studio-edge:#ffffff24; --studio-wash:#0b1f24;
-}
-@media (prefers-color-scheme:dark) {
-    html[data-theme=auto] body, html[data-theme=auto] body.admin-interface {
-        --studio-paper:#15292d; --studio-ink:#ecf5f4; --studio-link:#8edccc;
-        --studio-edge:#ffffff24; --studio-wash:#0b1f24;
-    }
 }
 body #header {
     background:#102f35 !important; min-height:66px; flex:none; height:auto !important; box-sizing:border-box;
@@ -59,49 +49,7 @@ body #header .pm-admin-header-logo, body #header .pm-admin-header-logo-emoji {
 body #header .pm-admin-header-logo-emoji { display:grid; place-items:center; font-size:24px }
 body #header #site-name .pm-admin-header-text > span { color:#fff; line-height:1.4; font-weight:800 }
 body #header #site-name .pm-admin-header-subtitle { color:#ffffffbc; line-height:1.45 }
-body #header #user-tools {
-    color:#ffffffc9; font:500 12px system-ui,sans-serif; white-space:normal;
-    display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:flex-end;
-}
-body #header #user-tools br, #user-tools .environment-label:empty { display:none }
-body #header #user-tools > a, body #header #logout-form button {
-    box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
-    min-height:32px; padding:0 10px; color:white; background:#ffffff14; white-space:nowrap;
-    border:1px solid #ffffff30; border-radius:999px; text-decoration:none; font:600 12px system-ui,sans-serif;
-}
-body #header #user-tools > a:hover, body #header #logout-form button:hover { background:#ffffff30 }
-body #header #logout-form { display:inline-flex; margin:0 }
 body #content { min-width:0; box-sizing:border-box }
-body #content > h1 { color:var(--studio-ink); font-weight:800; font-size:clamp(21px,2vw,30px); letter-spacing:-.02em }
-body #container .breadcrumbs {
-    background:var(--studio-paper); border-radius:16px; border:1px solid var(--studio-edge);
-    color:var(--studio-ink); margin:16px clamp(12px,2vw,32px) 0; padding:12px 16px; overflow-wrap:anywhere;
-}
-body #container .breadcrumbs a { color:var(--studio-link); font-weight:650 }
-body #content :is(.module, .submit-row, .pm-data-management-card),
-body #content #recent-actions-module {
-    border-radius:20px; border:1px solid var(--studio-edge); background:var(--studio-paper);
-    box-shadow:var(--studio-elev); box-sizing:border-box;
-}
-body #content fieldset.module > .form-row { padding-inline:14px }
-body #content .module > :is(h2, caption), body #content .module > details > summary h2 {
-    background:#173f44; border-radius:19px 19px 0 0; color:white; padding:13px 18px;
-}
-body #content :is(input[type=text],input[type=email],input[type=url],input[type=password],input[type=number],textarea,select) {
-    border-radius:12px; border:1px solid var(--studio-edge); box-sizing:border-box; max-width:100%;
-}
-body #content :is(input[type=text],input[type=email],input[type=url],input[type=password],input[type=number],select:not([multiple])) { min-height:38px }
-body #content :is(.button, input[type=submit], .object-tools a, .submit-row a.deletelink, .actions button) {
-    border-radius:999px; font-weight:700; box-sizing:border-box; min-height:36px;
-}
-body #content :is(.object-tools a, .pm-data-management-button) { background-color:#173f44; color:white; padding-inline:16px }
-body #content .object-tools a.addlink { padding-right:30px }
-body #content .submit-row input.default { background:#1f6f73; color:#fff }
-body #content .submit-row input.default:hover { background:#173f44 }
-body #changelist .results { overflow-x:auto }
-body #changelist #toolbar { border-radius:20px 20px 0 0; background:transparent }
-body #changelist .paginator { border-radius:0 0 20px 20px }
-body #changelist-filter { border-radius:16px }
 body #content .pm-data-management-card { padding:16px }
 body #content .pm-data-management-button { margin:4px 4px 4px 0; padding:8px 14px }
 body.dashboard #content { width:auto; max-width:none; margin:0 }
@@ -155,3 +103,159 @@ body.login #container { border:0; border-radius:22px; box-shadow:0 24px 68px #10
     }
 }
 body #header img.pm-admin-header-logo { background:#173f44; border:1px solid #ffffff38 }
+
+/* Bridge the admin-interface widgets to the portal palette. */
+html:root body.admin-interface {
+    --admin-interface-module-background-selected-color:#e5f3f0;
+    --admin-interface-module-link-selected-color:#173f44;
+    --admin-interface-generic-link-active-color:#173f44;
+    --admin-interface-save-button-background-color:#c57b34;
+    --admin-interface-save-button-background-hover-color:#9a5b24;
+    --body-quiet-color:#52636c;
+    --body-loud-color:#111827;
+    --default-button-bg:#c57b34;
+    color-scheme:light;
+}
+body #header #user-tools #logout-form button.admin-header-action {
+    background:#ffffff14; color:white; border:1px solid #ffffff30;
+    padding:0 12px; min-height:32px; box-shadow:none;
+}
+body #container div.breadcrumbs { background:transparent; color:#52636c }
+body #container div.breadcrumbs a { color:#255d63; text-decoration:none }
+body #container div.breadcrumbs a:hover, body #result_list a:hover { text-decoration:underline }
+body #nav-sidebar .module table { box-sizing:border-box; table-layout:fixed }
+body #nav-sidebar .module tbody { grid-template-columns:minmax(0,1fr) }
+body #nav-sidebar .module tr th { width:auto; min-width:0 }
+body #nav-sidebar .module tr.current-model th { background:#d8eeea; box-shadow:inset 4px 0 #1f6f73 }
+body #nav-sidebar .module caption { font-size:16px; border-radius:16px; text-transform:none }
+body.dashboard #content-main .module table caption::after { color:var(--body-fg) }
+body #content .object-tools { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding:0 }
+body #content .object-tools li { height:auto; margin:0; padding:0 }
+body #content .object-tools li a,
+body #content #toolbar #changelist-search input[type=submit],
+body #content .pm-data-management-button,
+body #content .submit-row :is(input[type=submit],a.deletelink) {
+    display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;
+    background:#173f44; color:white; border:0; border-radius:var(--action-radius);
+    font-size:13px; font-weight:800; line-height:1.4;
+    min-height:var(--action-height); padding:0 var(--action-padding);
+    text-decoration:none; letter-spacing:normal; text-transform:none;
+}
+body #content .object-tools li a:hover,
+body #content #toolbar #changelist-search input[type=submit]:hover { background:#1f6f73 }
+body #content .submit-row input[type=submit].default { background:#c57b34 }
+body #content .submit-row input[type=submit].default:hover { background:#9a5b24 }
+body #content .submit-row a.deletelink { background:#b42318 }
+body #content .submit-row a.deletelink:hover { background:#8f1f17 }
+body #content #changelist #toolbar { padding:14px; margin:0; background:#fff; border-radius:12px 12px 0 0 }
+body #content #changelist #toolbar #searchbar { border-radius:999px; min-width:0; height:44px }
+body #content #result_list tbody tr { background:white; color:#17202a }
+body #content #result_list tbody tr:nth-child(even) { background:#f5f9f8 }
+body #content #result_list tbody tr:hover, body #content #result_list tbody tr.selected { background:#e5f3f0 }
+body #content #result_list tbody :is(td,th) { color:#17202a; font-size:14px }
+body #content #result_list tbody a:not(.admin-delete-x,.button,.deletelink) {
+    color:#116b72; font-weight:750; text-decoration:none;
+}
+body #content #result_list tbody a:not(.button):hover { text-decoration:underline }
+body #content .form-row :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=button],[type=submit]),textarea,select),
+body #content .select2-container .select2-selection--single {
+    background-color:white; color:#17202a; border:1px solid var(--border-color);
+    border-radius:var(--admin-control-radius); min-height:40px; box-sizing:border-box;
+}
+body #content .select2-selection--single :is(.select2-selection__rendered,.select2-selection__arrow) {
+    height:38px; line-height:38px; color:#17202a;
+}
+body #content .form-row :is(label,.help,.readonly) { color:#374852 }
+body #content .module > h2, body #content .inline-group > h2 { border-radius:12px 12px 0 0 }
+body #content .date-hierarchy, body #content .xfull { padding-inline:10px; box-sizing:border-box }
+@media(max-width:768px) {
+    body #container div.breadcrumbs { margin:12px 12px 0 }
+    body #content #changelist #toolbar { padding:10px }
+    body #content #result_list tbody :is(td,th) { font-size:13px; padding-inline:5px }
+}
+body #nav-sidebar .module table caption a.section { color:white !important }
+body #content #changelist .xfull a { text-decoration:none; color:#116b72; font-weight:750 }
+body #content .object-tools li a { width:100% }
+
+/* The search, action strip and white table follow the portal list layout. */
+body.change-list #content #changelist.studio-list,
+body #content .studio-list :is(.changelist-form-container, #toolbar, .paginator, .toplinks, .results, #changelist-filter) {
+    width:100%; max-width:none; min-width:0; margin:0; padding:0; box-sizing:border-box;
+    background:transparent; box-shadow:none; border:0; float:none;
+}
+body #content #changelist.studio-list #toolbar { padding:0; background:transparent }
+body #content #changelist.studio-list #toolbar input[type=submit] { background:#17202a }
+body #content .studio-actions, body #content .studio-list .object-tools,
+body #content .studio-list #changelist-filter, body #content .studio-options,
+body #content .studio-list .list-filter-dropdown, body #content .studio-list .toplinks {
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+}
+body #content .studio-actions { margin:14px 0; gap:16px; padding:12px }
+body #content .studio-list .object-tools { margin:0; float:none; position:static }
+body #content .studio-list .object-tools li:has(.addlink) { order:-1 }
+body #content .studio-list .object-tools li a.addlink { background:#2563eb }
+body #content .studio-list .object-tools li a.addlink:hover { background:#1d4ed8 }
+body #content .studio-list #changelist-filter {
+    flex:1 1 320px; justify-content:flex-end; position:static; gap:12px 20px; overflow:visible;
+}
+body #content .studio-list #changelist-filter > h2 { display:none }
+body #content .studio-list #changelist-filter .list-filter-dropdown {
+    background:transparent; width:auto; min-width:0; padding:0; margin:0; border:0;
+}
+body #content .studio-list #changelist-filter :is(h3,summary) {
+    margin:0; padding:0; color:#17202a; font-size:13px; font-weight:800;
+}
+body #content .studio-list #changelist-filter .list-filter-dropdown > div { padding:0; margin:0; min-width:0 }
+body #content .studio-list #changelist-filter select {
+    box-sizing:border-box; width:100%; max-width:280px; height:44px; padding:0 10px;
+    border:1px solid #c9d7d6; border-radius:8px; color:#17202a; background:#eef3f2; font:700 13px system-ui;
+}
+body #content .studio-list :is(.studio-options,.toplinks,.paginator) a {
+    display:inline-flex; align-items:center; min-height:30px; padding:0 12px;
+    color:#52636c; background:transparent; font-size:13px; font-weight:800; border-radius:999px;
+}
+body #content .studio-list :is(.studio-options,.toplinks,.paginator) a:is([aria-current],:hover,:focus-visible) {
+    background:#17202a; color:white;
+}
+body #content .studio-list .toplinks { margin-bottom:14px; gap:4px }
+body #content .studio-list .toplinks a { background:white; text-decoration:none }
+body #content .studio-list #result_list {
+    background:white; border:1px solid var(--border-color); border-radius:16px;
+    border-collapse:separate; border-spacing:0; overflow:hidden;
+}
+body #content .studio-list #result_list tbody :is(th,td) {
+    padding:14px 12px; background:white; border:0; vertical-align:middle; border-bottom:1px solid var(--hairline-color);
+}
+body #content .studio-list #result_list tbody tr:last-child :is(th,td) { border-bottom:0 }
+body #content .studio-list #result_list tbody tr:is(:hover,:focus-within,.selected) :is(th,td) { background:#e5f3f0 }
+body #content .studio-list #result_list .field-delete_button { width:68px !important; min-width:68px !important; max-width:none !important }
+body #content .studio-list #result_list .admin-delete-x {
+    width:54px; height:36px; color:#a1221a; font-size:13px; font-weight:800; background:#fff1ef;
+}
+body #content .studio-list #result_list .admin-delete-x:hover { background:#b42318; color:white }
+body #content .studio-list .paginator { padding:12px 4px; color:#52636c; font-size:13px }
+@media(min-width:768px) {
+    body #content .studio-list .has-options > div:has(select) { display:none }
+}
+@media(max-width:767px) {
+    body #content .studio-actions { padding:0; gap:12px }
+    body #content .studio-list .object-tools { width:100% }
+    body #content .studio-list .object-tools li { flex:1 1 120px }
+    body #content .studio-list #changelist-filter { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+    body #content .studio-list #changelist-filter .list-filter-dropdown { display:block }
+    body #content .studio-list #changelist-filter .list-filter-dropdown h3 { margin-bottom:4px }
+    body #content .studio-list .studio-options { display:none }
+    body #content .studio-list #result_list tbody :is(th,td) { padding:10px 5px; white-space:normal; overflow-wrap:anywhere }
+    body #content .studio-list #result_list .field-recorded_at_display { width:88px }
+    body #content .studio-list #result_list .field-delete_button { width:58px !important; min-width:58px !important }
+}
+body #content #changelist.studio-list .changelist-form-container > div:has(.studio-actions) {
+    flex:1 1 100%; width:100%; max-width:none;
+}
+body #content #changelist.studio-list .toplinks { margin:0 0 12px }
+@media(min-width:1025px) { body #nav-sidebar { display:flex; flex-direction:column } }
+body #nav-sidebar .app-map_app { order:-1 }
+body #nav-sidebar .module { flex-shrink:0 }
+@media(max-width:1024px) {
+    body #nav-sidebar:not([aria-expanded=true]) { display:none }
+}
