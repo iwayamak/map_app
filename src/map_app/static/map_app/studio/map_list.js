@@ -118,3 +118,17 @@ function compactVideoFilters(filter) {
     if (chips.childElementCount) filter.append(chips);
     filter.append(panel);
 }
+
+// Select2 creates a new search input on each open, including newly added rows.
+document.addEventListener("DOMContentLoaded", () => {
+    const $ = window.django?.jQuery;
+    if (!$) return;
+    $(document).on("select2:open", "select.admin-autocomplete", function () {
+        const input = document.querySelector("body > .select2-container--open .select2-search--dropdown input");
+        if (!input) return;
+        const label = this.labels?.[0]?.textContent || this.closest("fieldset")?.querySelector("legend")?.textContent;
+        const title = this.closest("td.field-item")?.dataset.label || label?.trim().replace(/[:：]$/, "");
+        input.placeholder = title ? title + "を検索" : "候補を検索";
+        input.setAttribute("aria-label", input.placeholder);
+    });
+});
