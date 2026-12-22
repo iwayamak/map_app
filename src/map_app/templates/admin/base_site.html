@@ -1,6 +1,8 @@
 {% extends "admin/base_site.html" %}
 {% load static %}
 
+{% block title %}{% if studio_site %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+
 {% block extrastyle %}
 {{ block.super }}
 <link rel="stylesheet" href="{% static 'map_app/css/loading.css' %}?v=20260608-7">

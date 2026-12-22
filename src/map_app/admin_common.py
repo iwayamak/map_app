@@ -11,7 +11,6 @@ from django.utils.html import format_html
 # 管理画面のタイトルをカスタマイズ
 admin.site.site_header = 'すーさんマップ 管理画面'
 admin.site.site_title = 'すーさんマップ'
-admin.site.index_title = 'ダッシュボード'
 
 
 def build_csv_response(filename_prefix, header, rows):
