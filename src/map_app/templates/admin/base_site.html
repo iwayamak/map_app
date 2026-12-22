@@ -13,7 +13,9 @@
     <link rel="stylesheet" href="{% static 'map_app/studio/portal.css' %}">
     <script defer src="{% static 'map_app/studio/map_list.js' %}"></script>
     <link rel="stylesheet" href="{% static 'map_app/studio/map_admin.css' %}">
-    {% if opts.model_name == 'activitylog' and not cl %}
+    <link rel="stylesheet" href="{% static 'map_app/studio/surfaces.css' %}">
+    <script defer src="{% static 'map_app/studio/surfaces.js' %}"></script>
+    {% if opts and not cl %}
         <script defer src="{% static 'map_app/studio/record.js' %}"></script>
     {% endif %}
     {% if has_permission and not is_popup %}

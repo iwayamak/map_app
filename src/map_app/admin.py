@@ -5,6 +5,7 @@ from map_app.admin_activity_item_tag import build_activity_item_admin, build_tag
 from map_app.admin_activity_log import build_activity_log_admin
 from map_app.admin_common import CsvAdminMixin, SimpleDeleteListAdminMixin, build_csv_response, decode_uploaded_csv
 from map_app.admin_domain_fields import (
+    build_dynamic_form_field,
     build_dynamic_form_fields,
     extract_dynamic_cleaned_data,
     get_active_definitions as _get_active_definitions,
@@ -47,10 +48,11 @@ class LocationAdmin(
         extract_dynamic_cleaned_data=extract_dynamic_cleaned_data,
         get_active_definitions=get_active_definitions,
         build_dynamic_form_fields=build_dynamic_form_fields,
+        build_dynamic_form_field=build_dynamic_form_field,
+        include_dynamic_declared_fields=True,
         detect_location_duplicates=detect_location_duplicates,
         merge_locations=merge_locations,
         use_prefetched_tags=True,
-        include_dynamic_declared_fields=False,
     )
 ):
     pass
@@ -68,6 +70,8 @@ class ActivityLogAdmin(
         build_csv_response=build_csv_response,
         decode_uploaded_csv=decode_uploaded_csv,
         build_dynamic_form_fields=build_dynamic_form_fields,
+        build_dynamic_form_field=build_dynamic_form_field,
+        include_dynamic_declared_fields=True,
         extract_dynamic_cleaned_data=extract_dynamic_cleaned_data,
         get_active_definitions=get_active_definitions,
         site_settings_loader=SiteSettings.load_cached,
