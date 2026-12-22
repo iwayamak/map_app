@@ -63,7 +63,7 @@ def start(request):
 def allowed_user(claims):
     config = settings.STUDIO_SSO
     if (claims.get("iss") != config["issuer"] or not claims.get("generation")
-            or claims.get("amr") != ["pwd", "otp"]):
+            or claims.get("amr") != ["mfa", "otp"]):
         return None
     pk = config["bindings"].get(claims.get("sub"))
     if pk:
