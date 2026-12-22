@@ -144,6 +144,17 @@ def install_admin_site_context(
     def _patched_each_context(request):
         context = original_each_context(request)
         context["studio_site"] = studio_for_host(request.get_host())
+        if context["studio_site"] and request.user.is_authenticated:
+            from django.contrib.admin.models import LogEntry
+
+            # Filter before slicing so test actions never displace real activity.
+            context["studio_recent"] = (
+                LogEntry.objects.filter(user_id=request.user.pk)
+                .exclude(content_type__app_label="map_app", content_type__model__in=("tag", "video"),
+                         object_repr__in=("TEST", "test", "Test", "テスト"))
+                .select_related("content_type")
+                .order_by("-action_time", "-pk")[:10]
+            )
         terms = getattr(request, "_map_app_domain_terms", None)
         if terms is None:
             settings_obj, terms = _resolve_site_context()

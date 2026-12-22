@@ -21,8 +21,15 @@ body #content .studio-section article h2 a { color:var(--studio-ink); text-decor
 body #content .studio-section article h2 a::after { content:""; position:absolute; inset:0; border-radius:24px }
 body #content .studio-section article p { color:#25686b; font-size:12px; text-transform:uppercase }
 body #content .studio-section article span { font-size:13px; color:#52636c }
-body #content .studio-transfer { display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:6px 0 }
-body #content .studio-transfer strong { min-width:9em; font-size:14px }
+body #content .studio-transfers {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr)); gap:14px; margin-top:22px;
+}
+body #content .studio-transfer {
+    background:white; border:1px solid var(--studio-edge); box-shadow:var(--studio-elev); border-radius:20px; padding:18px;
+}
+body #content .studio-transfer h3 { margin:0 0 12px; padding:0; color:var(--studio-ink); font:800 16px/1.4 system-ui }
+body #content .studio-transfer > div { display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+body #content .studio-transfer svg { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
 body #content :is(a.studio-create,.studio-transfer a,.studio-related,.geocoding-button,.inline-group .add-row a) {
     position:relative; display:inline-flex; align-items:center; justify-content:center;
     white-space:nowrap; min-height:38px; padding:0 14px; border-radius:999px; border:0;
@@ -31,7 +38,16 @@ body #content :is(a.studio-create,.studio-transfer a,.studio-related,.geocoding-
 body #content :is(a.studio-create,.studio-transfer a,.studio-related,.geocoding-button,.inline-group .add-row a):hover {
     background:#173f44; color:#fff;
 }
-body #content .studio-transfer a { background:white; border:1px solid var(--studio-edge) }
+body #content .studio-transfers .studio-transfer a {
+    background:white; color:#195e61; border:1px solid #9cbdba; min-height:42px; gap:7px; box-sizing:border-box;
+}
+body #content .studio-transfers .studio-transfer a:first-child { background:#173f44; border-color:#173f44; color:white }
+body #content .studio-transfers .studio-transfer a.studio-duplicates { border-color:transparent; padding-inline:6px }
+body #content .studio-transfers .studio-transfer a:hover { background:#226e70; color:white }
+@media(max-width:440px) {
+    body #content .studio-transfer > div { display:grid }
+    body #content .studio-transfers .studio-transfer a { min-height:44px }
+}
 body #content .studio-related::after { content:attr(data-action) }
 body #content .studio-related img { display:none }
 body #content .studio-related:not([href]) { opacity:.48; pointer-events:none }
@@ -157,7 +173,6 @@ body #content .studio-import input[type=file] { margin:10px 0 }
     }
     body #content #location_form #photos-group .tabular td.field-image { padding:12px !important }
     body #content #location_form #photos-group .tabular thead { display:none !important }
-    body #content .studio-transfer strong { flex-basis:100% }
     body #content .studio-transfer a { padding:0 10px }
     body #content #changelist #result_list.studio-cards :is(thead,tbody),body #content #changelist #result_list.studio-cards {
         display:block; width:100%; min-width:0 !important;
