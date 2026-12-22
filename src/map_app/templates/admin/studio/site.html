@@ -1,0 +1,5 @@
+<a class="studio-destination" href="https://{{ host }}/admin/" referrerpolicy="no-referrer"{% if key == current %} aria-current="true" data-no-page-loading="1" data-studio-close{% endif %}>
+  {% include "admin/studio/mark.html" %}
+  <span>{{ title }}<small>{{ host }}</small></span>
+  {% if key == current %}<span class="studio-check" aria-label="現在のサイト">✓</span>{% endif %}
+</a>

@@ -1,0 +1,157 @@
+/* Loaded only by the participating map admin sites. Keep the installed Django
+   widgets, formsets, theme controls, CSV actions and collapsible app lists. */
+:root body, :root body.admin-interface {
+    --studio-paper:#fff;
+    --studio-ink:#172d34;
+    --studio-link:#1f6f73;
+    --studio-edge:#173f441c;
+    --studio-wash:#eef3f2;
+    --studio-elev:0 12px 34px #102f350c;
+    --admin-interface-header-background-color:#102f35;
+    --admin-interface-header-text-color:#fff;
+    --admin-interface-header-link-color:#fff;
+    --admin-interface-module-background-color:#173f44;
+    --admin-interface-module-text-color:white;
+    --admin-interface-module-link-color:white;
+    --admin-interface-generic-link-color:var(--studio-link);
+    --admin-interface-generic-link-hover-color:#408b88;
+    --admin-interface-save-button-background-color:#1f6f73;
+    --admin-interface-save-button-background-hover-color:#173f44;
+    --admin-interface-delete-button-background-color:#b42318;
+    --pm-header-logo-size:42px;
+    --pm-header-logo-size-mobile:38px;
+    --pm-header-title-size:17px;
+    --pm-header-title-size-mobile:15px;
+    --pm-header-subtitle-size:11px;
+    --pm-header-subtitle-size-mobile:10px;
+    --body-bg:var(--studio-paper);
+    --body-fg:var(--studio-ink);
+    --link-fg:var(--studio-link);
+    --primary:#1f6f73;
+    --secondary:#173f44;
+    --button-bg:#1f6f73;
+    --default-button-bg:#173f44;
+    --object-tools-bg:#173f44;
+    font-family:system-ui,-apple-system,sans-serif;
+    background:var(--studio-wash); color:var(--studio-ink);
+}
+html[data-theme=dark] body, html[data-theme=dark] body.admin-interface {
+    --studio-paper:#15292d; --studio-ink:#ecf5f4; --studio-link:#8edccc;
+    --studio-edge:#ffffff24; --studio-wash:#0b1f24;
+}
+@media (prefers-color-scheme:dark) {
+    html[data-theme=auto] body, html[data-theme=auto] body.admin-interface {
+        --studio-paper:#15292d; --studio-ink:#ecf5f4; --studio-link:#8edccc;
+        --studio-edge:#ffffff24; --studio-wash:#0b1f24;
+    }
+}
+body #header {
+    background:#102f35 !important; min-height:66px; flex:none; height:auto !important; box-sizing:border-box;
+    padding:12px clamp(12px,2vw,28px) !important; box-shadow:0 10px 32px #102f351a !important;
+}
+body #header #branding { margin:0 !important; min-width:0 }
+body #header #site-name { flex:0 1 auto; width:auto; font-size:17px }
+body #header #site-name > a { color:white; text-decoration:none; gap:12px; white-space:normal }
+body #header .pm-admin-header-logo, body #header .pm-admin-header-logo-emoji {
+    border-radius:12px; background:white; width:var(--pm-header-logo-size); height:var(--pm-header-logo-size);
+    box-sizing:border-box; padding:2px; object-fit:contain;
+}
+body #header .pm-admin-header-logo-emoji { display:grid; place-items:center; font-size:24px }
+body #header #site-name .pm-admin-header-text > span { color:#fff; line-height:1.4; font-weight:800 }
+body #header #site-name .pm-admin-header-subtitle { color:#ffffffbc; line-height:1.45 }
+body #header #user-tools {
+    color:#ffffffc9; font:500 12px system-ui,sans-serif; white-space:normal;
+    display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:flex-end;
+}
+body #header #user-tools br, #user-tools .environment-label:empty { display:none }
+body #header #user-tools > a, body #header #logout-form button {
+    box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+    min-height:32px; padding:0 10px; color:white; background:#ffffff14; white-space:nowrap;
+    border:1px solid #ffffff30; border-radius:999px; text-decoration:none; font:600 12px system-ui,sans-serif;
+}
+body #header #user-tools > a:hover, body #header #logout-form button:hover { background:#ffffff30 }
+body #header #logout-form { display:inline-flex; margin:0 }
+body #content { min-width:0; box-sizing:border-box }
+body #content > h1 { color:var(--studio-ink); font-weight:800; font-size:clamp(21px,2vw,30px); letter-spacing:-.02em }
+body #container .breadcrumbs {
+    background:var(--studio-paper); border-radius:16px; border:1px solid var(--studio-edge);
+    color:var(--studio-ink); margin:16px clamp(12px,2vw,32px) 0; padding:12px 16px; overflow-wrap:anywhere;
+}
+body #container .breadcrumbs a { color:var(--studio-link); font-weight:650 }
+body #content :is(.module, .submit-row, .pm-data-management-card),
+body #content #recent-actions-module {
+    border-radius:20px; border:1px solid var(--studio-edge); background:var(--studio-paper);
+    box-shadow:var(--studio-elev); box-sizing:border-box;
+}
+body #content fieldset.module > .form-row { padding-inline:14px }
+body #content .module > :is(h2, caption), body #content .module > details > summary h2 {
+    background:#173f44; border-radius:19px 19px 0 0; color:white; padding:13px 18px;
+}
+body #content :is(input[type=text],input[type=email],input[type=url],input[type=password],input[type=number],textarea,select) {
+    border-radius:12px; border:1px solid var(--studio-edge); box-sizing:border-box; max-width:100%;
+}
+body #content :is(input[type=text],input[type=email],input[type=url],input[type=password],input[type=number],select:not([multiple])) { min-height:38px }
+body #content :is(.button, input[type=submit], .object-tools a, .submit-row a.deletelink, .actions button) {
+    border-radius:999px; font-weight:700; box-sizing:border-box; min-height:36px;
+}
+body #content :is(.object-tools a, .pm-data-management-button) { background-color:#173f44; color:white; padding-inline:16px }
+body #content .object-tools a.addlink { padding-right:30px }
+body #content .submit-row input.default { background:#1f6f73; color:#fff }
+body #content .submit-row input.default:hover { background:#173f44 }
+body #changelist .results { overflow-x:auto }
+body #changelist #toolbar { border-radius:20px 20px 0 0; background:transparent }
+body #changelist .paginator { border-radius:0 0 20px 20px }
+body #changelist-filter { border-radius:16px }
+body #content .pm-data-management-card { padding:16px }
+body #content .pm-data-management-button { margin:4px 4px 4px 0; padding:8px 14px }
+body.dashboard #content { width:auto; max-width:none; margin:0 }
+body.dashboard #content-main.app-list { display:flex; flex-direction:column; gap:20px }
+body.dashboard #content-main > .app-map_app { order:-1 }
+body.dashboard #content-main > .module { margin:0; background:transparent; border:none; box-shadow:none }
+body.dashboard #content-main .module table { width:100%; background:transparent }
+body.dashboard #content-main .module caption { padding:6px 0 12px; background:none; border:none; font-size:17px }
+body.dashboard #content-main .module caption :is(a,button,span) { color:var(--studio-ink); font-weight:800 }
+body.dashboard #content-main .module tbody {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)); gap:14px;
+}
+body.dashboard #content-main .module tbody tr {
+    display:flex; align-items:center; gap:6px; padding:18px; border-radius:20px; background:var(--studio-paper);
+    box-shadow:var(--studio-elev); border:1px solid var(--studio-edge); min-width:0;
+}
+body.dashboard #content-main .module tbody :is(th,td) { padding:0; border:0; background:none; width:auto; white-space:normal }
+body.dashboard #content-main .module tbody th { flex:1; font-size:16px; font-weight:750; overflow-wrap:anywhere }
+body.dashboard #content-main .module tbody th a { color:var(--studio-ink); display:block; padding-block:10px }
+body.dashboard #content-main .module tbody td a {
+    display:block; background:#1f6f7312; padding:10px 12px; font:700 13px system-ui,sans-serif;
+    border-radius:999px; color:var(--studio-link);
+}
+body.dashboard #content-main .module tbody td .addlink { background:#173f44; color:#fff }
+body.dashboard #content-main .module tbody tr:hover { border-color:#35978db3 }
+body.dashboard #content-main .pm-data-management-panel { margin-top:0 }
+body.dashboard #content #content-related { background:transparent; padding:0 }
+body.login #container { border:0; border-radius:22px; box-shadow:0 24px 68px #102f3526; overflow:hidden }
+@media (max-width:900px) {
+    body:not(.login) #header { display:flex !important; flex-flow:row wrap; gap:8px; align-items:center }
+    body #header #branding { flex:1 0 100%; justify-content:space-between }
+    body #header #user-tools { margin:0 !important; width:100%; justify-content:flex-start; gap:4px }
+    body #header #user-tools > a, body #header #logout-form button { padding:0 6px; font-size:11px }
+    body #content { padding:18px 12px }
+    body #header #user-tools { font-size:0; gap:3px }
+    body #header #user-tools > strong { font-size:0 }
+    body #header #user-tools > a, body #header #logout-form button { min-height:36px }
+    body #header #site-name .pm-admin-header-text { white-space:normal }
+    body #content fieldset.module > .form-row { padding-inline:10px }
+    body.dashboard #content-main .module tbody { gap:9px }
+    body.dashboard #content-main .module tbody tr { padding:11px 14px }
+    body #content .submit-row input, body #content .pm-data-management-button { min-height:42px }
+}
+
+@media (max-width:768px) {
+    body.change-list #content .object-tools { flex-wrap:wrap !important }
+    body.change-list #content .object-tools li { flex:1 1 auto; height:auto }
+    body.change-list #content .object-tools a {
+        display:flex; align-items:center; justify-content:center; min-height:42px;
+        font-size:12px !important; line-height:1.35 !important; white-space:normal !important;
+    }
+}
+body #header img.pm-admin-header-logo { background:#173f44; border:1px solid #ffffff38 }

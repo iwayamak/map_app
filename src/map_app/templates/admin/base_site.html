@@ -9,6 +9,13 @@
 
 {% block extrahead %}
 {{ block.super }}
+{% if studio_site and not is_popup %}
+    <link rel="stylesheet" href="{% static 'map_app/studio/map_admin.css' %}">
+    {% if has_permission %}
+        <link rel="stylesheet" href="{% static 'map_app/studio/switcher.css' %}">
+        <script defer src="{% static 'map_app/studio/switcher.js' %}"></script>
+    {% endif %}
+{% endif %}
 <script>document.documentElement.dataset.loadingStyle = "{{ admin_loading_spinner_style|default:'simple_ring'|escapejs }}";</script>
 <script src="{% static 'map_app/js/loading_spinner.js' %}?v=20260608-8" defer></script>
 <script src="{% static 'map_app/js/admin_loading.js' %}?v=20260608-8" defer></script>
@@ -35,4 +42,7 @@
         </span>
     </a>
 </h1>
+{% if studio_site and has_permission and not is_popup %}
+    {% include "admin/studio/switcher.html" with current=studio_site only %}
+{% endif %}
 {% endblock %}

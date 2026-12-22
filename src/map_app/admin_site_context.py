@@ -2,6 +2,18 @@ from django.conf import settings
 from django.contrib import admin
 
 
+# Only the two participating deployments share navigation. Never build outbound
+# links from request headers or user-controlled query strings.
+STUDIO_HOSTS = {
+    "piano.suu3.jp": "piano",
+    "goshuin.suu3.jp": "goshuin",
+}
+
+
+def studio_for_host(host):
+    return STUDIO_HOSTS.get(host.partition(":")[0].lower())
+
+
 def hide_shared_admin_app_entries(app_list, app_label=None):
     app_list = [app for app in app_list if app.get("app_label") != "map_app"]
     if app_label == "map_app":
@@ -97,6 +109,7 @@ def install_admin_site_context(
 
     def _patched_each_context(request):
         context = original_each_context(request)
+        context["studio_site"] = studio_for_host(request.get_host())
         terms = getattr(request, "_map_app_domain_terms", None)
         if terms is None:
             settings_obj, terms = _resolve_site_context()
