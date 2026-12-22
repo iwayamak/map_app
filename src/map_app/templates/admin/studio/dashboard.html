@@ -1,5 +1,5 @@
 {% for app in app_list %}
-<section class="studio-section">
+<section class="studio-section studio-section-{{ app.app_label }}">
   <h2>{{ app.name }}</h2>
   <div class="admin-dashboard-card-grid">
     {% for model in app.models %}

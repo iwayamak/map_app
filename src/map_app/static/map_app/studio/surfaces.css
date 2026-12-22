@@ -10,10 +10,21 @@ body #content :is(.errornote,.errorlist,.errorlist li) {
 body #content .errornote { padding:14px 18px }
 body #content .errorlist { margin:6px 0; padding:8px 12px }
 body #content ul.errorlist li { margin:0; padding:0; list-style:none }
-body #content .studio-section { margin:0 0 30px }
+body.dashboard #content-main.app-list:has(.studio-section) {
+    flex-flow:row wrap; gap:24px 14px;
+}
+body #content .studio-section { flex:1 1 285px; min-width:0; margin:0 }
+body #content .studio-section-auth { flex:2 1 584px }
+body #content :is(.studio-section-map_app, .admin-dashboard-recent) { flex:1 1 100%; min-width:0 }
+@media (min-width:768px) and (max-width:900px) {
+    body.dashboard #content { padding-inline:20px }
+}
+@media (max-width:767px) {
+    body.dashboard #content { padding-inline:15px }
+}
 body #content .studio-section > h2 { color:var(--studio-ink); margin:0 0 12px; font:800 18px/1.45 system-ui }
 body #content .studio-section .admin-dashboard-card-grid {
-    grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr)); gap:14px; margin-bottom:14px;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:14px; margin-bottom:14px;
 }
 body #content .studio-section article { position:relative; gap:10px }
 body #content .studio-section article:has(a):hover { background:white; box-shadow:var(--studio-elev) }
@@ -193,7 +204,6 @@ body #content :is(.help li,.helptext li,#toolbar .small,#toolbar .small a,.admin
 body:not(.change-form) #content:has(input[name=old_password],input[name=password1]) {
     max-width:760px; width:100%; margin-inline:auto;
 }
-body.dashboard #content { width:100%; max-width:1660px; margin-inline:auto }
 body #content #Location_tags-group .related-widget-wrapper a.studio-related img { display:none !important }
 body #content #Location_tags-group .related-widget-wrapper a.studio-related {
     width:auto !important; height:38px !important; padding:0 10px !important;
