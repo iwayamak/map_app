@@ -2078,7 +2078,24 @@ html body #main #nav-sidebar :is(th, th a) {
     font-size: 15px;
 }
 html body #main #nav-sidebar th a { padding: 16px 20px; color: var(--studio-brand-action) }
-html body #main #nav-sidebar tr.current-model th { background: var(--studio-soft); box-shadow: inset 4px 0 var(--studio-brand-action) }
+html body #main #nav-sidebar tr.current-model th {
+    position: relative;
+    background: var(--studio-soft);
+    box-shadow: none;
+    transform: none;
+}
+html body #main #nav-sidebar tr.current-model th::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: min(22px, 50%);
+    border-radius: 999px;
+    background: var(--studio-brand-action);
+    pointer-events: none;
+}
 html body #header #user-tools :is(.admin-header-action, #toggle-nav-sidebar.studio-menu) {
     display: inline-flex;
     position: static;

@@ -135,7 +135,6 @@ body #container div.breadcrumbs a:hover, body #result_list a:hover { text-decora
 body #nav-sidebar .module table { box-sizing:border-box; table-layout:fixed }
 body #nav-sidebar .module tbody { grid-template-columns:minmax(0,1fr) }
 body #nav-sidebar .module tr th { width:auto; min-width:0 }
-body #nav-sidebar .module tr.current-model th { background:var(--studio-soft); box-shadow:inset 4px 0 var(--studio-brand-action) }
 body #nav-sidebar .module caption { font-size:16px; border-radius:16px; text-transform:none }
 body.dashboard #content-main .module table caption::after { color:var(--body-fg) }
 body #content .object-tools { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding:0 }
