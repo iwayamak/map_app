@@ -5,6 +5,8 @@ from django.shortcuts import redirect, render
 from django.urls import path, reverse
 from django.utils.html import format_html, format_html_join
 
+from map_app.admin_domain_fields import build_dynamic_admin_bases
+
 
 PLAYABLE_SCHEDULE_NOTE_MAX_LENGTH = 40
 
@@ -55,7 +57,16 @@ def build_location_admin(
         verbose_name = "タグ"
         verbose_name_plural = "タグ"
 
-    class LocationAdminForm(forms.ModelForm):
+    DynamicModelForm, DynamicFieldsAdminMixin = build_dynamic_admin_bases(
+        target=domain_field_definition_model.TARGET_LOCATION,
+        get_active_definitions=get_active_definitions,
+        build_dynamic_form_fields=build_dynamic_form_fields,
+        extract_dynamic_cleaned_data=extract_dynamic_cleaned_data,
+        build_dynamic_form_field=build_dynamic_form_field,
+        include_dynamic_declared_fields=include_dynamic_declared_fields,
+    )
+
+    class LocationAdminForm(DynamicModelForm):
         class Meta:
             model = location_model
             fields = "__all__"
@@ -78,13 +89,6 @@ def build_location_admin(
                 "detail_note": "詳細モーダルの本文として表示されます。長文や補足説明はこちらに入力してください。",
             }
 
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, **kwargs)
-            definitions = get_active_definitions(domain_field_definition_model.TARGET_LOCATION)
-            custom_data = self.instance.custom_data if self.instance and isinstance(self.instance.custom_data, dict) else {}
-            self.dynamic_field_names = build_dynamic_form_fields(self, definitions, custom_data)
-            self.dynamic_definitions = definitions
-
         def clean_playable_schedule_note(self):
             value = (self.cleaned_data.get("playable_schedule_note") or "").strip()
             if len(value) > PLAYABLE_SCHEDULE_NOTE_MAX_LENGTH:
@@ -96,20 +100,7 @@ def build_location_admin(
         def clean_detail_note(self):
             return (self.cleaned_data.get("detail_note") or "").strip()
 
-        def clean(self):
-            cleaned = super().clean()
-            cleaned["custom_data"] = extract_dynamic_cleaned_data(cleaned, getattr(self, "dynamic_definitions", []))
-            return cleaned
-
-        def save(self, commit=True):
-            instance = super().save(commit=False)
-            instance.custom_data = self.cleaned_data.get("custom_data", {})
-            if commit:
-                instance.save()
-                self.save_m2m()
-            return instance
-
-    class LocationAdmin(csv_admin_mixin, simple_delete_list_admin_mixin, admin.ModelAdmin):
+    class LocationAdmin(DynamicFieldsAdminMixin, csv_admin_mixin, simple_delete_list_admin_mixin, admin.ModelAdmin):
         form = LocationAdminForm
         exclude = ("tags",)
         list_display = ("name", "get_tags_display", "delete_button")
@@ -149,36 +140,6 @@ def build_location_admin(
                 },
             ),
         )
-
-        def get_fieldsets(self, request, obj=None):
-            base_fieldsets = list(super().get_fieldsets(request, obj))
-            definitions = get_active_definitions(domain_field_definition_model.TARGET_LOCATION)
-            dynamic_field_names = [f"dyn__{definition.key}" for definition in definitions]
-            if dynamic_field_names:
-                base_fieldsets.append(
-                    (
-                        "追加項目",
-                        {
-                            "fields": tuple(dynamic_field_names),
-                            "classes": ("wide",),
-                            "description": "ドメイン項目定義に基づく追加入力項目です。",
-                        },
-                    )
-                )
-            return tuple(base_fieldsets)
-
-        if include_dynamic_declared_fields:
-            def get_form(self, request, obj=None, change=False, **kwargs):
-                definitions = get_active_definitions(domain_field_definition_model.TARGET_LOCATION)
-                dynamic_declared_fields = {}
-                for definition in definitions:
-                    field = build_dynamic_form_field(definition)
-                    if field is None:
-                        continue
-                    dynamic_declared_fields[f"dyn__{definition.key}"] = field
-                if dynamic_declared_fields:
-                    kwargs["form"] = type("LocationAdminDynamicForm", (self.form,), dynamic_declared_fields)
-                return super().get_form(request, obj, change, **kwargs)
 
         def get_queryset(self, request):
             queryset = super().get_queryset(request)

@@ -30,39 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
             link.setAttribute("aria-label", link.title || label);
         }
     }
-    // Keep Django's index, select_across, CSRF and confirmation flow intact.
-    for (const button of document.querySelectorAll('#changelist-form .actions button[name="index"]')) {
-        if (button.textContent.trim() === "Run") button.textContent = "実行";
-        const bar = button.closest(".actions");
-        const form = button.form;
-        const select = bar.querySelector('select[name="action"]');
-        if (!select || !form || !form.querySelector(".action-select")) continue;
-        const choices = Array.from(select.options).filter(option => option.value);
-        if (choices.length !== 1 || choices[0].value !== "delete_selected" ||
-            select.disabled || choices[0].disabled) continue;
-
-        (select.closest("label") || select).hidden = true;
-        select.required = false;
-        select.value = "";
-        button.classList.add("selection-delete");
-        button.textContent = "選択した項目を削除";
-        const sync = () => {
-            button.disabled = !form.querySelector(".action-select:checked:not(:disabled)");
-        };
-        form.addEventListener("change", sync);
-        form.addEventListener("click", event => {
-            if (event.target.closest(".actions .clear a")) queueMicrotask(sync);
-        });
-        window.addEventListener("pageshow", () => {
-            select.value = "";
-            sync();
-        });
-        sync();
-        // Only this submitter may request deletion, never an inline Save.
-        form.addEventListener("submit", event => {
-            select.value = event.submitter === button ? "delete_selected" : "";
-            if (event.submitter === button && button.disabled) event.preventDefault();
-        });
+    // Skip the app grouping only on model pages, as in the portal.
+    const group = document.querySelector(".breadcrumbs a:is([href='/admin/auth/'], [href='/admin/map_app/'], [href='/admin/admin_interface/'])");
+    if (group && group.nextSibling?.nodeType === Node.TEXT_NODE) {
+        group.nextSibling.data = group.nextSibling.data.replace(/^\s*›\s*/, "");
+        group.remove();
     }
     const captions = new Map(Object.entries({
         "Admin Interface": "表示設定", Themes: "テーマ", "Themeを変更": "テーマの変更",
@@ -131,16 +103,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
         }
-    }
-    // Label the original cells so mobile cards retain sorting and selection.
-    const table = document.querySelector("body:is(.model-user,.model-domainfielddefinition) #result_list");
-    if (table) {
-        const titles = Array.from(table.querySelectorAll("thead th"), th =>
-            th.querySelector(".text")?.textContent.trim() || "");
-        for (const row of table.tBodies[0]?.rows || []) {
-            for (const cell of row.cells) cell.dataset.label = titles[cell.cellIndex];
-        }
-        table.classList.add("studio-cards");
     }
 });
 window.addEventListener("load", () => {

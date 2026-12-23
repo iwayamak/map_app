@@ -239,3 +239,60 @@ class ModelBehaviorTests(TestCase):
         video._force_video_processing = True
 
         self.assertTrue(video._should_start_video_processing())
+
+
+class DynamicAdminFormTests(TestCase):
+    def test_dynamic_values_round_trip_without_persisting_on_commit_false(self):
+        from unittest.mock import Mock
+        from django.db import models
+        from django.test.utils import isolate_apps
+        from map_app import admin_domain_fields as fields
+
+        class Definition(SimpleNamespace):
+            TYPE_TEXT, TYPE_NUMBER, TYPE_DATE = "text", "number", "date"
+            TYPE_SELECT, TYPE_MULTISELECT, TYPE_BOOLEAN = "select", "multiselect", "boolean"
+
+        definitions = [
+            Definition(key=kind, label=kind, field_type=kind, is_required=False, choices_json=["A", "B"])
+            for kind in ("text", "number", "date", "select", "multiselect", "boolean")
+        ]
+        load = Mock(return_value=definitions)
+        base, _ = fields.build_dynamic_admin_bases(
+            target="location",
+            get_active_definitions=load,
+            build_dynamic_form_fields=fields.build_dynamic_form_fields,
+            build_dynamic_form_field=fields.build_dynamic_form_field,
+            extract_dynamic_cleaned_data=fields.extract_dynamic_cleaned_data,
+            include_dynamic_declared_fields=True,
+        )
+        load.assert_not_called()
+        with isolate_apps():
+            class Place(models.Model):
+                custom_data = models.JSONField(default=dict, editable=False)
+
+                class Meta:
+                    app_label = "map_app"
+
+            class PlaceForm(base):
+                class Meta:
+                    model = Place
+                    fields = "__all__"
+
+            obj = Place(custom_data={"text": "旧", "boolean": True})
+            obj.save = Mock()
+            form = PlaceForm({
+                "dyn__text": "新", "dyn__number": "0", "dyn__date": "2026-12-23",
+                "dyn__select": "B", "dyn__multiselect": ["A", "B"],
+            }, instance=obj)
+            load.assert_called_once_with("location")
+            self.assertEqual(form.fields["dyn__text"].initial, "旧")
+            self.assertTrue(form.is_valid(), form.errors)
+            self.assertIs(form.save(commit=False), obj)
+            obj.save.assert_not_called()
+            self.assertEqual(obj.custom_data, {
+                "text": "新", "number": 0.0, "date": "2026-12-23", "select": "B",
+                "multiselect": ["A", "B"], "boolean": False,
+            })
+            self.assertEqual(PlaceForm(instance=obj).fields["dyn__multiselect"].initial, ["A", "B"])
+            form.save()
+            obj.save.assert_called_once_with()

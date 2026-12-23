@@ -9,8 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
     bar.className = "studio-actions";
     const tools = document.querySelector("#content-main .object-tools");
 
-    for (const sort of list.querySelectorAll("#result_list th.sorted .sortoptions")) {
-        sort.parentElement.querySelector(".text")?.after(sort);
+    if (document.body.matches(".model-user, .model-domainfielddefinition")) {
+        list.querySelector("#result_list")?.classList.add("studio-cards");
     }
     const filter = list.querySelector("#changelist-filter");
     if (filter) {

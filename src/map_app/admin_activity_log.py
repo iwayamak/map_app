@@ -1,7 +1,6 @@
 from datetime import datetime
 import hashlib
 
-from django import forms
 from django.contrib import admin, messages
 from django.core.cache import cache
 from django.db import DatabaseError, ProgrammingError
@@ -10,6 +9,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.dateparse import parse_time
 
+from map_app.admin_domain_fields import build_dynamic_admin_bases
 from map_app.domain_terms import get_domain_term_bool
 
 
@@ -31,33 +31,19 @@ def build_activity_log_admin(
     include_dynamic_declared_fields=False,
     changelist_url_name="admin:map_app_activitylog_changelist",
 ):
-    if include_dynamic_declared_fields and build_dynamic_form_field is None:
-        raise ValueError("build_dynamic_form_field is required when include_dynamic_declared_fields is enabled.")
+    DynamicModelForm, DynamicFieldsAdminMixin = build_dynamic_admin_bases(
+        target=domain_field_definition_model.TARGET_ACTIVITY_LOG,
+        get_active_definitions=get_active_definitions,
+        build_dynamic_form_fields=build_dynamic_form_fields,
+        extract_dynamic_cleaned_data=extract_dynamic_cleaned_data,
+        build_dynamic_form_field=build_dynamic_form_field,
+        include_dynamic_declared_fields=include_dynamic_declared_fields,
+    )
 
-    class ActivityLogAdminForm(forms.ModelForm):
+    class ActivityLogAdminForm(DynamicModelForm):
         class Meta:
             model = activity_log_model
             fields = "__all__"
-
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, **kwargs)
-            definitions = get_active_definitions(domain_field_definition_model.TARGET_ACTIVITY_LOG)
-            custom_data = self.instance.custom_data if self.instance and isinstance(self.instance.custom_data, dict) else {}
-            self.dynamic_field_names = build_dynamic_form_fields(self, definitions, custom_data)
-            self.dynamic_definitions = definitions
-
-        def clean(self):
-            cleaned = super().clean()
-            cleaned["custom_data"] = extract_dynamic_cleaned_data(cleaned, getattr(self, "dynamic_definitions", []))
-            return cleaned
-
-        def save(self, commit=True):
-            instance = super().save(commit=False)
-            instance.custom_data = self.cleaned_data.get("custom_data", {})
-            if commit:
-                instance.save()
-                self.save_m2m()
-            return instance
 
     class ActivityLogItemInline(admin.TabularInline):
         model = activity_log_item_model
@@ -80,7 +66,7 @@ def build_activity_log_admin(
                 "map_app/js/admin_inline_fix.js?v=5",
             )
 
-    class ActivityLogAdmin(csv_admin_mixin, simple_delete_list_admin_mixin, admin.ModelAdmin):
+    class ActivityLogAdmin(DynamicFieldsAdminMixin, csv_admin_mixin, simple_delete_list_admin_mixin, admin.ModelAdmin):
         form = ActivityLogAdminForm
         list_display = ("recorded_at_display", "location", "activity_item_count", "delete_button")
         list_display_links = ("recorded_at_display",)
@@ -151,36 +137,6 @@ def build_activity_log_admin(
 
         recorded_at_display.short_description = "記録日時"
         recorded_at_display.admin_order_field = "date"
-
-        def get_fieldsets(self, request, obj=None):
-            base_fieldsets = list(super().get_fieldsets(request, obj))
-            definitions = get_active_definitions(domain_field_definition_model.TARGET_ACTIVITY_LOG)
-            dynamic_field_names = [f"dyn__{definition.key}" for definition in definitions]
-            if dynamic_field_names:
-                base_fieldsets.append(
-                    (
-                        "追加項目",
-                        {
-                            "fields": tuple(dynamic_field_names),
-                            "classes": ("wide",),
-                            "description": "ドメイン項目定義に基づく追加入力項目です。",
-                        },
-                    )
-                )
-            return tuple(base_fieldsets)
-
-        if include_dynamic_declared_fields:
-            def get_form(self, request, obj=None, change=False, **kwargs):
-                definitions = get_active_definitions(domain_field_definition_model.TARGET_ACTIVITY_LOG)
-                dynamic_declared_fields = {}
-                for definition in definitions:
-                    field = build_dynamic_form_field(definition)
-                    if field is None:
-                        continue
-                    dynamic_declared_fields[f"dyn__{definition.key}"] = field
-                if dynamic_declared_fields:
-                    kwargs["form"] = type("ActivityLogAdminDynamicForm", (self.form,), dynamic_declared_fields)
-                return super().get_form(request, obj, change, **kwargs)
 
         def get_queryset(self, request):
             queryset = super().get_queryset(request)

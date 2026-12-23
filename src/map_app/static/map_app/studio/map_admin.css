@@ -553,3 +553,11 @@ body #content #changelist.studio-list .studio-actions > #toolbar #changelist-sea
 @media(max-width:767px) {
     body #content #changelist.studio-list .studio-actions > #toolbar { flex-basis:100%; max-width:none }
 }
+
+body #header #user-tools:has(.studio-account) { justify-content: flex-end }
+body #header #user-tools .studio-account-panel #logout-form button {
+    color: var(--studio-ink) !important;
+}
+@media (min-width: 901px) and (max-width: 1024px) {
+    body #header:has(.studio-account) { flex-direction: row; align-items: center }
+}
