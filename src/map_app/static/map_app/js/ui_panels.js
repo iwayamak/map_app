@@ -5,18 +5,12 @@ function updateHamburgerIcon(isOpen) {
     var lines = button.querySelectorAll(".hamburger-line");
     if (lines.length !== 3) return;
 
-    if (isOpen) {
-        lines[0].style.transform = "translateY(8px) rotate(45deg)";
-        lines[1].style.opacity = "0";
-        lines[2].style.transform = "translateY(-8px) rotate(-45deg)";
-    } else {
-        lines[0].style.transform = "";
-        lines[1].style.opacity = "";
-        lines[2].style.transform = "";
-    }
+    lines[0].style.transform = isOpen ? "translateY(8px) rotate(45deg)" : "";
+    lines[1].style.opacity = isOpen ? "0" : "";
+    lines[2].style.transform = isOpen ? "translateY(-8px) rotate(-45deg)" : "";
 }
 
-function toggleHamburgerMenu() {
+function toggleHamburgerMenu(forceOpen) {
     var menu = document.getElementById("hamburger-menu");
     var overlay = document.getElementById("menu-overlay");
     var statsPanel = document.getElementById("statistics-panel");
@@ -24,7 +18,7 @@ function toggleHamburgerMenu() {
 
     if (!menu || !overlay) return;
 
-    if (isOpen) {
+    if (forceOpen === false || (forceOpen !== true && isOpen)) {
         menu.style.right = "-100%";
         overlay.style.opacity = "0";
         overlay.style.visibility = "hidden";
@@ -92,36 +86,33 @@ function bindPanelEvents() {
     var openStatsButton = document.getElementById("open-statistics-button");
     var statsClose = document.getElementById("stats-close-button");
     var statsOverlay = document.getElementById("statistics-overlay");
-    var openAdminButton = document.getElementById("open-admin-button");
+    var openMapButton = document.getElementById("open-map-button");
     var openVideosButton = document.getElementById("open-videos-button");
+    var openAdminButton = document.getElementById("open-admin-button");
 
-    function redirectWithLoading(url, title) {
-        if (window.MapAppPageLoading && typeof window.MapAppPageLoading.navigate === "function") {
-            window.MapAppPageLoading.navigate(url, {
-                title: title || "読み込み中",
-                copy: ""
-            });
-            return;
-        }
-        window.location.assign(url);
+    function bindRedirect(button, url) {
+        if (!button) return;
+        button.addEventListener("click", function() {
+            if (window.MapAppPageLoading && typeof window.MapAppPageLoading.navigate === "function") {
+                window.MapAppPageLoading.navigate(url, {
+                    title: "読み込み中",
+                    copy: ""
+                });
+                return;
+            }
+            window.location.assign(url);
+        });
     }
 
     if (hamburgerButton) hamburgerButton.addEventListener("click", toggleHamburgerMenu);
-    if (hamburgerClose) hamburgerClose.addEventListener("click", toggleHamburgerMenu);
-    if (menuOverlay) menuOverlay.addEventListener("click", toggleHamburgerMenu);
+    if (hamburgerClose) hamburgerClose.addEventListener("click", function () { toggleHamburgerMenu(false); });
+    if (menuOverlay) menuOverlay.addEventListener("click", function () { toggleHamburgerMenu(false); });
     if (openStatsButton) openStatsButton.addEventListener("click", toggleStatistics);
     if (statsClose) statsClose.addEventListener("click", toggleStatistics);
     if (statsOverlay) statsOverlay.addEventListener("click", toggleStatistics);
-    if (openAdminButton) {
-        openAdminButton.addEventListener("click", function () {
-            redirectWithLoading("/admin/", "読み込み中");
-        });
-    }
-    if (openVideosButton) {
-        openVideosButton.addEventListener("click", function () {
-            redirectWithLoading("/videos/", "読み込み中");
-        });
-    }
+    bindRedirect(openMapButton, "/");
+    bindRedirect(openVideosButton, "/videos/");
+    bindRedirect(openAdminButton, "/admin/");
 }
 
 document.addEventListener("keydown", function (event) {

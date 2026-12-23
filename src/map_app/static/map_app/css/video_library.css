@@ -1163,29 +1163,13 @@ body.video-short-body {
 }
 
 @media (max-width: 768px) {
-    #map-header.video-page-header {
-        padding: 8px 6px 8px 15px;
+    /* The shared header grid handles search. Video details have no search field. */
+    #map-header.video-page-header:not(.video-page-header-with-search) {
         display: flex;
-        align-items: center;
     }
 
     #map-header.video-page-header.video-page-header-with-search {
-        display: grid;
         grid-template-columns: minmax(160px, 1fr) auto auto;
-        grid-template-areas:
-            "brand search-toggle hamburger"
-            "search search search";
-        align-items: center;
-        column-gap: 2px;
-        row-gap: 0;
-    }
-
-    #map-header.video-page-header .map-header-brand {
-        min-width: 0;
-    }
-
-    #map-header.video-page-header.video-page-header-with-search .map-header-brand {
-        grid-area: brand;
     }
 
     .video-main,
@@ -1210,21 +1194,6 @@ body.video-short-body {
 
     .video-intro-stats {
         min-width: 0;
-    }
-
-    #map-header.video-page-header.video-page-header-with-search #map-search-container {
-        grid-area: search;
-        width: 100%;
-        margin: 0;
-        max-width: 100%;
-    }
-
-    #map-header.video-page-header.video-page-header-with-search #search-toggle-button {
-        grid-area: search-toggle;
-    }
-
-    #map-header.video-page-header.video-page-header-with-search #hamburger-button {
-        grid-area: hamburger;
     }
 
     .video-page-header-with-search .map-search-field {

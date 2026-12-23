@@ -1,13 +1,4 @@
 (function(global) {
-    function escapeHtml(value) {
-        return String(value)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/\"/g, "&quot;")
-            .replace(/'/g, "&#39;");
-    }
-
     function readSearchPanelState(storageKey) {
         try {
             return window.localStorage.getItem(storageKey) === "1";
@@ -31,7 +22,7 @@
     }
 
     global.MapSearchUtils = {
-        escapeHtml: escapeHtml,
+        escapeHtml: global.MapDisplay.escapeHtml,
         readSearchPanelState: readSearchPanelState,
         writeSearchPanelState: writeSearchPanelState,
         replaceBrowserUrl: replaceBrowserUrl,

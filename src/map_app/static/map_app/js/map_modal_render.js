@@ -20,27 +20,11 @@ var DEFAULT_MAP_TERMS = {
     system_piano_info_only_tag_label: "情報のみ表示"
 };
 
-function coerceBoolean(value, defaultValue) {
-    if (typeof value === "boolean") return value;
-    if (typeof value === "number") return value !== 0;
-    if (typeof value === "string") {
-        var normalized = value.trim().toLowerCase();
-        if (normalized === "true" || normalized === "1" || normalized === "yes" || normalized === "on") return true;
-        if (normalized === "false" || normalized === "0" || normalized === "no" || normalized === "off" || normalized === "") return false;
-    }
-    if (value === null || value === undefined) return defaultValue;
-    return Boolean(value);
-}
+var escapeHtml = window.MapDisplay.escapeHtml;
+var coerceBoolean = window.MapDisplay.coerceBoolean;
 
 function getMapTerms() {
-    var node = document.getElementById("map-domain-terms");
-    if (!node || !node.textContent) return DEFAULT_MAP_TERMS;
-    try {
-        var parsed = JSON.parse(node.textContent);
-        return Object.assign({}, DEFAULT_MAP_TERMS, parsed || {});
-    } catch (error) {
-        return DEFAULT_MAP_TERMS;
-    }
+    return window.MapDisplay.readTerms(DEFAULT_MAP_TERMS);
 }
 
 function isModalSectionActive(sectionKey) {
@@ -82,15 +66,6 @@ function buildLoadingModalHtml() {
 
 function buildErrorModalHtml() {
     return "<div class='activity-modal-content'>詳細の読み込みに失敗しました。</div>";
-}
-
-function escapeHtml(value) {
-    return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\"/g, "&quot;")
-        .replace(/'/g, "&#39;");
 }
 
 function escapeJsString(value) {

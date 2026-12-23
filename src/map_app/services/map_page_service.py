@@ -31,26 +31,25 @@ from map_app.services.map_tag_service import build_tag_context, normalize_select
 from map_app.services.site_context_service import load_site_context
 
 
-def build_map_search_payload(search_query="", selected_tags=None):
-    build_map_statistics = get_statistics_builder()
+def _search_context(search_query, selected_tags):
     search_query = (search_query or "").strip()
     site_settings, domain_terms = load_site_context()
     selected_tags = normalize_selected_tags(selected_tags, domain_terms=domain_terms)
+    return site_settings, domain_terms, search_query, selected_tags
 
-    activity_logs = list(
-        get_filtered_activity_log_queryset(
-            search_query=search_query,
-            selected_tags=selected_tags,
-            domain_terms=domain_terms,
-        )
+
+def _load_map_records(search_query, selected_tags, domain_terms):
+    filters = dict(search_query=search_query, selected_tags=selected_tags, domain_terms=domain_terms)
+    return (
+        list(get_filtered_activity_log_queryset(**filters)),
+        list(get_filtered_unvisited_location_queryset(**filters)),
     )
-    unvisited_locations = list(
-        get_filtered_unvisited_location_queryset(
-            search_query=search_query,
-            selected_tags=selected_tags,
-            domain_terms=domain_terms,
-        )
-    )
+
+
+def build_map_search_payload(search_query="", selected_tags=None):
+    build_map_statistics = get_statistics_builder()
+    _, domain_terms, search_query, selected_tags = _search_context(search_query, selected_tags)
+    activity_logs, unvisited_locations = _load_map_records(search_query, selected_tags, domain_terms)
     stats = build_map_statistics(activity_logs)
 
     running_visit_count = {}
@@ -73,10 +72,7 @@ def build_map_search_payload(search_query="", selected_tags=None):
 
 def render_map_page_html(user, search_query="", selected_tags=None):
     build_map_statistics = get_statistics_builder()
-    search_query = (search_query or "").strip()
-    site_settings, domain_terms = load_site_context()
-    selected_tags = normalize_selected_tags(selected_tags, domain_terms=domain_terms)
-
+    site_settings, domain_terms, search_query, selected_tags = _search_context(search_query, selected_tags)
     map_instance = create_map()
     marker_cluster = create_marker_cluster()
 
@@ -89,20 +85,7 @@ def render_map_page_html(user, search_query="", selected_tags=None):
         all_activity_logs = []
         unvisited_locations = []
     else:
-        all_activity_logs = list(
-            get_filtered_activity_log_queryset(
-                search_query=search_query,
-                selected_tags=selected_tags,
-                domain_terms=domain_terms,
-            )
-        )
-        unvisited_locations = list(
-            get_filtered_unvisited_location_queryset(
-                search_query=search_query,
-                selected_tags=selected_tags,
-                domain_terms=domain_terms,
-            )
-        )
+        all_activity_logs, unvisited_locations = _load_map_records(search_query, selected_tags, domain_terms)
 
     stats = build_map_statistics(all_activity_logs)
     stats["total_locations"] = stats["total_locations"] + len(unvisited_locations)

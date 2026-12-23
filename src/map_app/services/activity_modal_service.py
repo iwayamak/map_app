@@ -49,6 +49,21 @@ def _build_custom_fields_payload(target, custom_data):
     return payload
 
 
+def _location_prefetches(prefix=""):
+    LocationPhoto = get_location_photo_model()
+    Tag = get_tag_model()
+    return [
+        Prefetch(
+            prefix + "photos",
+            queryset=LocationPhoto.objects.only("id", "location_id", "image", "order").order_by("order", "id"),
+        ),
+        Prefetch(
+            prefix + "tags",
+            queryset=Tag.objects.only("id", "name", "color").order_by("order", "name"),
+        ),
+    ]
+
+
 def _build_common_modal_payload(
     *,
     record_id,
@@ -59,8 +74,6 @@ def _build_common_modal_payload(
     build_link_preview_map_func=None,
 ):
     build_link_preview_map_func = build_link_preview_map if build_link_preview_map_func is None else build_link_preview_map_func
-    if activity_items is None:
-        activity_items = []
     DomainFieldDefinition = get_domain_field_definition_model()
     location_prefetched = getattr(location, "_prefetched_objects_cache", {})
     prefetched_photos = location_prefetched.get("photos")
@@ -89,25 +102,31 @@ def _build_common_modal_payload(
 
         photo_assets.append({"thumb_url": thumb_url, "medium_url": medium_url, "full_url": full_url})
 
-    is_new = current_count == 1
+    unvisited = date is None
+    if unvisited:
+        badge_color, status = "#eab308", "未訪問"
+    elif current_count == 1:
+        badge_color, status = "#ef4444", "新規"
+    else:
+        badge_color, status = "#3b82f6", "再訪"
     detail_note = location.detail_note
     return {
         "id": record_id,
         "location_name": location.name,
-        "date": date.strftime("%Y年%m月%d日"),
+        "date": "未訪問" if unvisited else date.strftime("%Y年%m月%d日"),
         "nearest_station": location.nearest_station,
         "walking_minutes": location.walking_minutes,
         "playable_schedule_note": location.playable_schedule_note,
         "detail_note": detail_note,
         "detail_note_link_previews": build_link_preview_map_func(detail_note),
         "current_count": current_count,
-        "badge_color": "#ef4444" if is_new else "#3b82f6",
-        "status_badge": "新規" if is_new else "再訪",
+        "badge_color": badge_color,
+        "status_badge": status,
         "tags": [
             {"name": tag.name, "color": tag.color, "text_color": tag.text_color}
             for tag in location_tags
         ],
-        "activity_items": activity_items,
+        "activity_items": activity_items or [],
         "custom_fields": _build_custom_fields_payload(
             DomainFieldDefinition.TARGET_LOCATION,
             location.custom_data,
@@ -118,11 +137,8 @@ def _build_common_modal_payload(
 
 
 def build_activity_modal_payload(activity_id, *, build_link_preview_map_func=None):
-    build_link_preview_map_func = build_link_preview_map if build_link_preview_map_func is None else build_link_preview_map_func
     ActivityLog = get_activity_log_model()
     ActivityLogItem = get_activity_log_item_model()
-    LocationPhoto = get_location_photo_model()
-    Tag = get_tag_model()
     DomainFieldDefinition = get_domain_field_definition_model()
     SiteSettings = get_site_settings_model()
     default_terms = get_default_domain_terms_func()()
@@ -131,16 +147,7 @@ def build_activity_modal_payload(activity_id, *, build_link_preview_map_func=Non
     domain_terms = site_settings.get_domain_terms() if site_settings else default_terms
     use_record_items = get_domain_term_bool(domain_terms, "use_record_items", default=True)
 
-    prefetches = [
-        Prefetch(
-            "location__photos",
-            queryset=LocationPhoto.objects.only("id", "location_id", "image", "order").order_by("order", "id"),
-        ),
-        Prefetch(
-            "location__tags",
-            queryset=Tag.objects.only("id", "name", "color").order_by("order", "name"),
-        ),
-    ]
+    prefetches = _location_prefetches("location__")
     if use_record_items:
         prefetches.insert(
             0,
@@ -195,73 +202,12 @@ def build_activity_modal_payload(activity_id, *, build_link_preview_map_func=Non
 
 
 def build_location_modal_payload(location_id, *, build_link_preview_map_func=None):
-    build_link_preview_map_func = build_link_preview_map if build_link_preview_map_func is None else build_link_preview_map_func
     Location = get_location_model()
-    LocationPhoto = get_location_photo_model()
-    Tag = get_tag_model()
-    DomainFieldDefinition = get_domain_field_definition_model()
-    location = get_object_or_404(
-        Location.objects.prefetch_related(
-            Prefetch(
-                "photos",
-                queryset=LocationPhoto.objects.only("id", "location_id", "image", "order").order_by("order", "id"),
-            ),
-            Prefetch(
-                "tags",
-                queryset=Tag.objects.only("id", "name", "color").order_by("order", "name"),
-            ),
-        ),
-        pk=location_id,
+    location = get_object_or_404(Location.objects.prefetch_related(*_location_prefetches()), pk=location_id)
+    return _build_common_modal_payload(
+        record_id=f"location-{location.id}",
+        location=location,
+        date=None,
+        current_count=0,
+        build_link_preview_map_func=build_link_preview_map_func,
     )
-
-    location_prefetched = getattr(location, "_prefetched_objects_cache", {})
-    prefetched_photos = location_prefetched.get("photos")
-    prefetched_tags = location_prefetched.get("tags")
-    if prefetched_photos is not None:
-        location_photos = list(prefetched_photos)
-    else:
-        location_photos = list(location.photos.only("id", "location_id", "image", "order").order_by("order", "id"))
-    if prefetched_tags is not None:
-        location_tags = list(prefetched_tags)
-    else:
-        location_tags = list(location.tags.only("id", "name", "color").order_by("order", "name"))
-
-    photo_assets = []
-    for photo in location_photos:
-        if not photo.image:
-            continue
-        full_url = photo.image.url
-        try:
-            photo.ensure_thumbnails()
-            thumb_url = photo.thumbnail_small.url if photo.thumbnail_small else full_url
-            medium_url = photo.thumbnail_medium.url if photo.thumbnail_medium else full_url
-        except (ProgrammingError, OperationalError, AttributeError):
-            thumb_url = full_url
-            medium_url = full_url
-        photo_assets.append({"thumb_url": thumb_url, "medium_url": medium_url, "full_url": full_url})
-
-    detail_note = location.detail_note
-    return {
-        "id": f"location-{location.id}",
-        "location_name": location.name,
-        "date": "未訪問",
-        "nearest_station": location.nearest_station,
-        "walking_minutes": location.walking_minutes,
-        "playable_schedule_note": location.playable_schedule_note,
-        "detail_note": detail_note,
-        "detail_note_link_previews": build_link_preview_map_func(detail_note),
-        "current_count": 0,
-        "badge_color": "#eab308",
-        "status_badge": "未訪問",
-        "tags": [
-            {"name": tag.name, "color": tag.color, "text_color": tag.text_color}
-            for tag in location_tags
-        ],
-        "activity_items": [],
-        "custom_fields": _build_custom_fields_payload(
-            DomainFieldDefinition.TARGET_LOCATION,
-            location.custom_data,
-        ),
-        "photo_assets": photo_assets,
-        "legacy_image_url": location.image.url if location.image and not photo_assets else "",
-    }

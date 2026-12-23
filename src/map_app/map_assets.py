@@ -27,6 +27,7 @@ MAP_JS_ASSET_PATHS = (
     f"{STATIC_PREFIX}/js/map_detail_modal_ui.js",
     f"{STATIC_PREFIX}/js/map_image_modal_ui.js",
     f"{STATIC_PREFIX}/js/loading_spinner.js",
+    f"{STATIC_PREFIX}/js/map_display.js",
     f"{STATIC_PREFIX}/js/map_modal_render.js",
     f"{STATIC_PREFIX}/js/map_modal_data.js",
     f"{STATIC_PREFIX}/js/map_modal.js",
