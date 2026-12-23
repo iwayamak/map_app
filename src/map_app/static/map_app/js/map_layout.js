@@ -85,7 +85,7 @@ function fitHeaderTextToSingleLine() {
     var availableWidth = Math.floor(textWrap.getBoundingClientRect().width);
     if (!availableWidth) return;
 
-    var maxTitle = 16;
+    var maxTitle = parseFloat(getComputedStyle(header).getPropertyValue("--site-title")) || 15;
     var minTitle = 13;
     var maxSubtitle = 12;
     var minSubtitle = 10;

@@ -21,7 +21,9 @@
     right: 0;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    padding: calc(2px + var(--map-safe-top)) 20px 2px;
+    box-sizing: border-box;
+    min-height: var(--site-bar-safe);
+    padding: var(--map-safe-top) 20px 0;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     z-index: 1000;
     display: flex;
@@ -52,8 +54,9 @@
 }
 
 .map-header-logo {
-    height: 80px;
-    width: auto;
+    width: var(--site-logo);
+    height: var(--site-logo);
+    flex: none;
     object-fit: contain;
 }
 
@@ -63,7 +66,7 @@
 
 .map-header-title {
     margin: 0;
-    font-size: 20px;
+    font-size: var(--site-title);
     font-weight: bold;
     line-height: 1.2;
     white-space: nowrap;
@@ -407,7 +410,8 @@
    --------------------------------------------------------- */
 @media screen and (max-width: 768px) {
     #map-header {
-        padding: 8px 6px 8px 15px;
+        padding: var(--map-safe-top) 6px 0 12px;
+        grid-template-rows: minmax(var(--site-bar), auto) auto;
         display: grid;
         grid-template-columns: minmax(160px, 1fr) auto auto;
         grid-template-areas:
@@ -424,7 +428,7 @@
     }
 
     .map-header-title {
-        font-size: 16px;
+        font-size: var(--site-title);
         white-space: nowrap;
         max-width: 100%;
     }
@@ -453,15 +457,15 @@
         grid-area: search-toggle;
         margin-left: 0;
         justify-self: end;
-        width: 40px;
-        height: 40px;
+        width: var(--site-target);
+        height: var(--site-target);
     }
 
     #hamburger-button {
         grid-area: hamburger;
         justify-self: end;
-        width: 40px;
-        height: 40px;
+        width: var(--site-target);
+        height: var(--site-target);
     }
 
     .map-search-field {

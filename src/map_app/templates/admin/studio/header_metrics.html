@@ -1,0 +1,12 @@
+<style>
+:root {
+    --site-bar: 76px;
+    --site-bar-safe: calc(var(--site-bar) + env(safe-area-inset-top, 0px));
+    --site-logo: 48px;
+    --site-title: 18px;
+    --site-target: 44px;
+}
+@media (max-width: 768px) {
+    :root { --site-logo: 40px; --site-title: 15px; }
+}
+</style>

@@ -1,5 +1,5 @@
 :root {
-    --map-header-height: 84px;
+    --map-header-height: var(--site-bar-safe);
     --video-border: rgba(148, 163, 184, 0.2);
     --video-text: #0f172a;
     --video-muted: #64748b;
@@ -42,7 +42,7 @@ body.video-short-body {
 }
 
 .video-header-spacer {
-    height: var(--map-header-height, 84px);
+    height: var(--map-header-height);
 }
 
 .video-main {

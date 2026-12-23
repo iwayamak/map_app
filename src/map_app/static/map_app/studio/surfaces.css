@@ -248,15 +248,6 @@ body #content #Location_tags-group .field-tag .select2-container {
     body #content #Location_tags-group .tabular thead th:last-child { width:100px }
 }
 
-/* The piano artwork occupies 831 of the original 1024 transparent pixels. */
-body #header #site-name img[data-piano-logo] {
-    height: auto;
-    aspect-ratio: 1;
-}
-body #header #site-name img[data-piano-logo][src*="/susan.webp"] {
-    transform: translateY(3%) scale(1.23);
-}
-
 body #content #location_form .field-name .flex-container:has(#geocoding-wrapper) {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) auto;

@@ -1,12 +1,13 @@
 <button type="button" class="studio-toggle" aria-label="管理サイトを切り替え" title="管理サイトを切り替え" aria-haspopup="dialog" aria-controls="studio-sites" aria-expanded="false" hidden>
   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 5-5 5 5m-10 6 5 5 5-5"/></svg>
+  <span class="studio-compact studio-tool-label" aria-hidden="true">切替</span>
 </button>
 <dialog id="studio-sites" aria-labelledby="studio-title">
   <div class="studio-heading">
     <strong id="studio-title">管理サイトを切り替え</strong>
     <button type="button" aria-label="閉じる" data-studio-close>×</button>
   </div>
-  {% include "admin/studio/site.html" with key="portal" title="すーさんポータル" host="suu3.jp" %}
-  {% include "admin/studio/site.html" with key="piano" title="ピアノマップ" host="piano.suu3.jp" logo="susan.webp" %}
-  {% include "admin/studio/site.html" with key="goshuin" title="御朱印マップ" host="goshuin.suu3.jp" logo="jinja.webp" %}
+  {% include "admin/studio/site.html" with key="portal" host="suu3.jp" %}
+  {% include "admin/studio/site.html" with key="piano" host="piano.suu3.jp" logo="susan.webp" %}
+  {% include "admin/studio/site.html" with key="goshuin" host="goshuin.suu3.jp" logo="jinja.webp" %}
 </dialog>

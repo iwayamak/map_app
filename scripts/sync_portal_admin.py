@@ -63,7 +63,7 @@ def bundle():
         out / "switcher.js": NOTICE + (assets / "admin/studio/switcher.js").read_text(),
         out / "admin_navigation.js": NOTICE + (assets / "admin/js/admin_navigation.js").read_text(),
     }
-    for name in ("switcher.html", "site.html", "mark.html"):
+    for name in ("switcher.html", "site.html", "mark.html", "site_name.html", "site_link.html", "account_label.html", "header_metrics.html"):
         relative = Path("templates/admin/studio") / name
         files[APP / relative] = (portal / relative).read_text()
     return files

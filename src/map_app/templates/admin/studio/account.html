@@ -1,7 +1,5 @@
 <details class="studio-account">
-    <summary class="admin-header-action">アカウント
-        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 6 4 4 4-4"/></svg>
-    </summary>
+    {% include "admin/studio/account_label.html" %}
     <div class="studio-account-panel">
         <strong>{{ user.get_username }}</strong>
         <a href="{{ studio_account_url }}" referrerpolicy="no-referrer">メール認証・Google連携</a>

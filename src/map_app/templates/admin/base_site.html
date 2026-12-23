@@ -12,6 +12,7 @@
 {% block extrahead %}
 {{ block.super }}
 {% if studio_site %}
+    {% include "admin/studio/header_metrics.html" %}
     <link rel="stylesheet" href="{% static 'map_app/studio/portal.css' %}">
     <script defer src="{% static 'map_app/studio/map_list.js' %}"></script>
     <script defer src="{% static 'map_app/studio/admin_navigation.js' %}"></script>
@@ -47,12 +48,17 @@
 <h1 id="site-name">
     <a href="{% url 'admin:index' %}">
         {% if admin_site_logo_url %}
-            <img src="{{ admin_site_logo_url }}" alt="ロゴ" class="pm-admin-header-logo"{% if studio_site == 'piano' %} data-piano-logo{% endif %}>
+            <img src="{{ admin_site_logo_url }}" alt="ロゴ" class="pm-admin-header-logo">
         {% else %}
             <span class="pm-admin-header-logo-emoji">{{ admin_header_logo_emoji|default:"🎹" }}</span>
         {% endif %}
         <span class="pm-admin-header-text">
-            <span>{{ site_header|default:"管理画面" }}</span>
+            {% if studio_site and has_permission and not is_popup %}
+                <span class="studio-wide">{{ site_header }}</span>
+                <span class="studio-compact"><span>{% include "admin/studio/site_name.html" with key=studio_site only %}</span><small>管理画面</small></span>
+            {% else %}
+                <span>{{ site_header|default:"管理画面" }}</span>
+            {% endif %}
             {% if admin_header_subtitle %}
                 <small class="pm-admin-header-subtitle">{{ admin_header_subtitle }}</small>
             {% endif %}
@@ -70,7 +76,7 @@
 {% if studio_site %}
     <div class="admin-user-links">
         {% if site_url %}
-            <a class="admin-header-action admin-site-link" href="{{ site_url }}">サイトを表示</a>
+            {% include "admin/studio/site_link.html" %}
         {% endif %}
         {% if studio_account_url and not is_popup %}
             {% url 'admin:password_change' as password_url %}

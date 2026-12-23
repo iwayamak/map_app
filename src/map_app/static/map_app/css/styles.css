@@ -1,5 +1,5 @@
 :root {
-    --map-header-height: 84px;
+    --map-header-height: var(--site-bar-safe);
     --map-base-bg: #e5e7eb;
     --app-vh: 1vh;
     --modal-overlay-duration: 180ms;
@@ -37,7 +37,7 @@ body {
     inset: 0;
 }
 
-/* ヘッダー(84px)を除いた高さに地図を固定し、解像度差によるページスクロールを防ぐ */
+/* ヘッダーを除いた高さに地図を固定し、解像度差によるページスクロールを防ぐ */
 .folium-map {
     height: calc(var(--app-vh) * 100 - var(--map-header-height)) !important;
     height: calc(100svh - var(--map-header-height)) !important;
