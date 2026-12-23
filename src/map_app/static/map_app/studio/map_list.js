@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const search = form.querySelector("#toolbar");
     if (search) {
         search.after(bar);
-        if (!tools?.querySelector("li + li")) bar.prepend(search);
+        bar.prepend(search);
     } else form.prepend(bar);
     list.classList.remove("filtered");
     list.classList.add("studio-list");

@@ -42,6 +42,10 @@
         --pm-admin-header-background: {{ admin_header_background|default:"linear-gradient(135deg, #667eea 0%, #764ba2 100%)" }};
     }
 </style>
+    {% if cl and has_permission and not is_popup and studio_site %}
+        <link rel="stylesheet" href="{% static 'map_app/studio/list_tools.css' %}">
+        <script defer src="{% static 'map_app/studio/list_tools.js' %}"></script>
+    {% endif %}
 {% endblock %}
 
 {% block branding %}

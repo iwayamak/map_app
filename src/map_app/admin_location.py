@@ -125,7 +125,6 @@ def build_location_admin(
             }
             js = (
                 "map_app/js/admin_geocoding.js?v=20",
-                "map_app/js/admin_location_simple_list.js?v=1",
             )
 
         fieldsets = (
@@ -179,7 +178,7 @@ def build_location_admin(
             all_tag_names = ", ".join(tag.name for tag in tags)
             chips_html = format_html_join(
                 "",
-                "<span style='display:inline-flex;align-items:center;border-radius:6px;padding:2px 8px;margin:0 6px 0 0;background:{};color:{};font-size:12px;font-weight:600;white-space:nowrap;'>{}</span>",
+                "<span style='display:inline-flex;align-items:center;border-radius:6px;padding:2px 8px;margin:0 6px 0 0;--tag-tone:{};background:var(--tag-tone);color:{};font-size:12px;font-weight:600;white-space:nowrap;'>{}</span>",
                 ((tag.color, tag.text_color, tag.name) for tag in visible_tags),
             )
             if hidden_count > 0:
