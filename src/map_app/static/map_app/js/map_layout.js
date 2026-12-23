@@ -35,34 +35,30 @@ function setupKeyboardViewportFlashGuard() {
     });
 }
 
+// The spacer and map share the visible header height, including expanded search.
+var mapHeaderResizeTimer;
 function syncMapLayoutWithHeaderHeight() {
     var header = document.getElementById("map-header");
     if (!header) return;
-    var searchContainer = document.getElementById("map-search-container");
-    var restoreSearchOpen = false;
-    var originalTransition = null;
+    var height = Math.ceil(header.getBoundingClientRect().height);
+    var style = document.documentElement.style;
+    if (!height || style.getPropertyValue("--map-header-height") === height + "px") return;
+    style.setProperty("--map-header-height", height + "px");
 
-    if (searchContainer && searchContainer.classList.contains("is-open")) {
-        restoreSearchOpen = true;
-        originalTransition = searchContainer.style.transition;
-        searchContainer.style.transition = "none";
-        searchContainer.classList.remove("is-open");
-        void searchContainer.offsetHeight;
+    // Let the search animation settle before asking Leaflet to recalculate tiles.
+    if (typeof window.requestMapInvalidate === "function") {
+        clearTimeout(mapHeaderResizeTimer);
+        mapHeaderResizeTimer = setTimeout(function() { window.requestMapInvalidate(); }, 100);
     }
+}
 
-    var measuredHeight = Math.ceil(header.getBoundingClientRect().height);
-    if (restoreSearchOpen) {
-        searchContainer.classList.add("is-open");
-        void searchContainer.offsetHeight;
-        searchContainer.style.transition = originalTransition || "";
-    }
-    if (!measuredHeight) return;
-
-    document.documentElement.style.setProperty("--map-header-height", measuredHeight + "px");
-
-    var spacer = document.getElementById("map-header-spacer");
-    if (spacer) {
-        spacer.style.height = measuredHeight + "px";
+function observeMapHeader() {
+    var header = document.getElementById("map-header");
+    if (!header) return;
+    if (window.ResizeObserver) {
+        new ResizeObserver(syncMapLayoutWithHeaderHeight).observe(header, {box: "border-box"});
+    } else {
+        header.addEventListener("transitionend", syncMapLayoutWithHeaderHeight);
     }
 }
 
@@ -144,6 +140,7 @@ function preventMobileDoubleTapZoomOnHeader() {
 document.addEventListener("DOMContentLoaded", function() {
     syncViewportHeightVariable();
     setupKeyboardViewportFlashGuard();
+    observeMapHeader();
     syncMapLayoutWithHeaderHeight();
     fitHeaderTextToSingleLine();
     preventMobileDoubleTapZoomOnHeader();
