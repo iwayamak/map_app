@@ -3,20 +3,19 @@
 :root body, :root body.admin-interface {
     --studio-paper:#fff;
     --studio-ink:#17202a;
-    --studio-link:#1f6f73;
     --studio-edge:#173f441c;
-    --studio-wash:#eef3f2;
+    --studio-wash:var(--studio-muted);
     --studio-elev:0 12px 34px #102f350c;
-    --admin-interface-header-background-color:#102f35;
+    --admin-interface-header-background-color:var(--studio-brand);
+    --admin-interface-save-button-background-color:var(--default-button-bg);
+    --admin-interface-save-button-background-hover-color:var(--default-button-hover-bg);
     --admin-interface-header-text-color:#fff;
     --admin-interface-header-link-color:#fff;
-    --admin-interface-module-background-color:#173f44;
+    --admin-interface-module-background-color:var(--studio-brand-action);
     --admin-interface-module-text-color:white;
     --admin-interface-module-link-color:white;
-    --admin-interface-generic-link-color:var(--studio-link);
-    --admin-interface-generic-link-hover-color:#408b88;
-    --admin-interface-save-button-background-color:#1f6f73;
-    --admin-interface-save-button-background-hover-color:#173f44;
+    --admin-interface-generic-link-color:var(--link-fg);
+    --admin-interface-generic-link-hover-color:var(--studio-brand-action-hover);
     --admin-interface-delete-button-background-color:#b42318;
     --pm-header-logo-size:42px;
     --pm-header-logo-size-mobile:38px;
@@ -26,17 +25,13 @@
     --pm-header-subtitle-size-mobile:10px;
     --body-bg:var(--studio-wash);
     --body-fg:var(--studio-ink);
-    --link-fg:var(--studio-link);
-    --primary:#1f6f73;
-    --secondary:#173f44;
-    --button-bg:#1f6f73;
-    --default-button-bg:#173f44;
-    --object-tools-bg:#173f44;
+    --studio-header-control:#0003;
+    --studio-header-hover:#0005;
     font-family:system-ui,-apple-system,sans-serif;
     background:var(--studio-wash); color:var(--studio-ink);
 }
 body #header {
-    background:#102f35 !important; min-height:66px; flex:none; height:auto !important; box-sizing:border-box;
+    background:var(--header-bg) !important; min-height:66px; flex:none; height:auto !important; box-sizing:border-box;
     padding:12px clamp(12px,2vw,28px) !important; box-shadow:0 10px 32px #102f351a !important;
 }
 body #header #branding { margin:0 !important; min-width:0 }
@@ -48,7 +43,7 @@ body #header .pm-admin-header-logo, body #header .pm-admin-header-logo-emoji {
 }
 body #header .pm-admin-header-logo-emoji { display:grid; place-items:center; font-size:24px }
 body #header #site-name .pm-admin-header-text > span { color:#fff; line-height:1.4; font-weight:800 }
-body #header #site-name .pm-admin-header-subtitle { color:#ffffffbc; line-height:1.45 }
+body #header #site-name .pm-admin-header-subtitle { color:#fff; line-height:1.45 }
 body #content { min-width:0; box-sizing:border-box }
 body #content .pm-data-management-card { padding:16px }
 body #content .pm-data-management-button { margin:4px 4px 4px 0; padding:8px 14px }
@@ -70,11 +65,11 @@ body.dashboard #content-main .module tbody :is(th,td) { padding:0; border:0; bac
 body.dashboard #content-main .module tbody th { flex:1; font-size:16px; font-weight:750; overflow-wrap:anywhere }
 body.dashboard #content-main .module tbody th a { color:var(--studio-ink); display:block; padding-block:10px }
 body.dashboard #content-main .module tbody td a {
-    display:block; background:#1f6f7312; padding:10px 12px; font:700 13px system-ui,sans-serif;
-    border-radius:999px; color:var(--studio-link);
+    display:block; background:var(--studio-soft); padding:10px 12px; font:700 13px system-ui,sans-serif;
+    border-radius:999px; color:var(--link-fg);
 }
-body.dashboard #content-main .module tbody td .addlink { background:#173f44; color:#fff }
-body.dashboard #content-main .module tbody tr:hover { border-color:#35978db3 }
+body.dashboard #content-main .module tbody td .addlink { background:var(--studio-brand-action); color:#fff }
+body.dashboard #content-main .module tbody tr:hover { border-color:var(--studio-border) }
 body.dashboard #content-main .pm-data-management-panel { margin-top:0 }
 body.dashboard #content #content-related { background:transparent; padding:0 }
 body.login #container { border:0; border-radius:22px; box-shadow:0 24px 68px #102f3526; overflow:hidden }
@@ -87,7 +82,9 @@ body.login #container { border:0; border-radius:22px; box-shadow:0 24px 68px #10
     body #header #user-tools { font-size:0; gap:3px }
     body #header #user-tools > strong { font-size:0 }
     body #header #user-tools > a, body #header #logout-form button { min-height:36px }
-    body #header #site-name .pm-admin-header-text { white-space:normal }
+    body #header #site-name .pm-admin-header-text > span {
+        white-space:normal; overflow-wrap:anywhere; text-wrap:balance;
+    }
     body #content fieldset.module > .form-row { padding-inline:10px }
     body.dashboard #content-main .module tbody { gap:9px }
     body.dashboard #content-main .module tbody tr { padding:11px 14px }
@@ -102,31 +99,28 @@ body.login #container { border:0; border-radius:22px; box-shadow:0 24px 68px #10
         font-size:12px !important; line-height:1.35 !important; white-space:normal !important;
     }
 }
-body #header img.pm-admin-header-logo { background:#173f44; border:1px solid #ffffff38 }
+body #header img.pm-admin-header-logo { background:transparent; border-radius:0; padding:0; box-shadow:none }
 
-/* Bridge the admin-interface widgets to the portal palette. */
+/* Bridge admin-interface widgets to the shared palette. */
 html:root body.admin-interface {
-    --admin-interface-module-background-selected-color:#e5f3f0;
-    --admin-interface-module-link-selected-color:#173f44;
-    --admin-interface-generic-link-active-color:#173f44;
-    --admin-interface-save-button-background-color:#c57b34;
-    --admin-interface-save-button-background-hover-color:#9a5b24;
+    --admin-interface-module-background-selected-color:var(--studio-soft);
+    --admin-interface-module-link-selected-color:var(--studio-brand-action);
+    --admin-interface-generic-link-active-color:var(--studio-brand-action);
     --body-quiet-color:#52636c;
     --body-loud-color:#111827;
-    --default-button-bg:#c57b34;
     color-scheme:light;
 }
 body #header #user-tools #logout-form button.admin-header-action {
-    background:#ffffff14; color:white; border:1px solid #ffffff30;
+    background:#0002; color:white; border:1px solid #ffffff30;
     padding:0 12px; min-height:32px; box-shadow:none;
 }
 body #container div.breadcrumbs { background:transparent; color:#52636c }
-body #container div.breadcrumbs a { color:#255d63; text-decoration:none }
+body #container div.breadcrumbs a { color:var(--studio-brand-action); text-decoration:none }
 body #container div.breadcrumbs a:hover, body #result_list a:hover { text-decoration:underline }
 body #nav-sidebar .module table { box-sizing:border-box; table-layout:fixed }
 body #nav-sidebar .module tbody { grid-template-columns:minmax(0,1fr) }
 body #nav-sidebar .module tr th { width:auto; min-width:0 }
-body #nav-sidebar .module tr.current-model th { background:#d8eeea; box-shadow:inset 4px 0 #1f6f73 }
+body #nav-sidebar .module tr.current-model th { background:var(--studio-soft); box-shadow:inset 4px 0 var(--studio-brand-action) }
 body #nav-sidebar .module caption { font-size:16px; border-radius:16px; text-transform:none }
 body.dashboard #content-main .module table caption::after { color:var(--body-fg) }
 body #content .object-tools { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding:0 }
@@ -136,25 +130,25 @@ body #content #toolbar #changelist-search input[type=submit],
 body #content .pm-data-management-button,
 body #content .submit-row :is(input[type=submit],a.deletelink) {
     display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;
-    background:#173f44; color:white; border:0; border-radius:var(--action-radius);
+    background:var(--studio-brand-action); color:white; border:0; border-radius:var(--action-radius);
     font-size:13px; font-weight:800; line-height:1.4;
     min-height:var(--action-height); padding:0 var(--action-padding);
     text-decoration:none; letter-spacing:normal; text-transform:none;
 }
 body #content .object-tools li a:hover,
-body #content #toolbar #changelist-search input[type=submit]:hover { background:#1f6f73 }
-body #content .submit-row input[type=submit].default { background:#c57b34 }
-body #content .submit-row input[type=submit].default:hover { background:#9a5b24 }
+body #content #toolbar #changelist-search input[type=submit]:hover { background:var(--studio-brand-action-hover) }
+body #content .submit-row input[type=submit].default { background:var(--default-button-bg) }
+body #content .submit-row input[type=submit].default:hover { background:var(--default-button-hover-bg) }
 body #content .submit-row a.deletelink { background:#b42318 }
 body #content .submit-row a.deletelink:hover { background:#8f1f17 }
 body #content #changelist #toolbar { padding:14px; margin:0; background:#fff; border-radius:12px 12px 0 0 }
 body #content #changelist #toolbar #searchbar { border-radius:999px; min-width:0; height:44px }
 body #content #result_list tbody tr { background:white; color:#17202a }
-body #content #result_list tbody tr:nth-child(even) { background:#f5f9f8 }
-body #content #result_list tbody tr:hover, body #content #result_list tbody tr.selected { background:#e5f3f0 }
+body #content #result_list tbody tr:nth-child(even) { background:var(--studio-muted) }
+body #content #result_list tbody tr:hover, body #content #result_list tbody tr.selected { background:var(--studio-soft) }
 body #content #result_list tbody :is(td,th) { color:#17202a; font-size:14px }
 body #content #result_list tbody a:not(.admin-delete-x,.button,.deletelink) {
-    color:#116b72; font-weight:750; text-decoration:none;
+    color:var(--studio-brand-action); font-weight:750; text-decoration:none;
 }
 body #content #result_list tbody a:not(.button):hover { text-decoration:underline }
 body #content .form-row :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=button],[type=submit]),textarea,select),
@@ -174,7 +168,7 @@ body #content .date-hierarchy, body #content .xfull { padding-inline:10px; box-s
     body #content #result_list tbody :is(td,th) { font-size:13px; padding-inline:5px }
 }
 body #nav-sidebar .module table caption a.section { color:white !important }
-body #content #changelist .xfull a { text-decoration:none; color:#116b72; font-weight:750 }
+body #content #changelist .xfull a { text-decoration:none; color:var(--studio-brand-action); font-weight:750 }
 body #content .object-tools li a { width:100% }
 
 /* The search, action strip and white table follow the portal list layout. */
@@ -205,7 +199,7 @@ body #content .studio-list #changelist-filter :is(h3,summary) {
 body #content .studio-list #changelist-filter .list-filter-dropdown > div { padding:0; margin:0; min-width:0 }
 body #content .studio-list #changelist-filter select {
     box-sizing:border-box; width:100%; max-width:280px; height:44px; padding:0 10px;
-    border:1px solid #c9d7d6; border-radius:8px; color:#17202a; background:#eef3f2; font:700 13px system-ui;
+    border:1px solid #c9d7d6; border-radius:8px; color:#17202a; background:var(--studio-muted); font:700 13px system-ui;
 }
 body #content .studio-list :is(.studio-options,.toplinks,.paginator) a {
     display:inline-flex; align-items:center; min-height:30px; padding:0 12px;
@@ -224,7 +218,7 @@ body #content .studio-list #result_list tbody :is(th,td) {
     padding:14px 12px; background:white; border:0; vertical-align:middle; border-bottom:1px solid var(--hairline-color);
 }
 body #content .studio-list #result_list tbody tr:last-child :is(th,td) { border-bottom:0 }
-body #content .studio-list #result_list tbody tr:is(:hover,:focus-within,.selected) :is(th,td) { background:#e5f3f0 }
+body #content .studio-list #result_list tbody tr:is(:hover,:focus-within,.selected) :is(th,td) { background:var(--studio-soft) }
 body #content .studio-list #result_list .field-delete_button { width:68px !important; min-width:68px !important; max-width:none !important }
 body #content .studio-list #result_list .admin-delete-x {
     width:54px; height:36px; color:#a1221a; font-size:13px; font-weight:800; background:#fff1ef;
@@ -259,17 +253,17 @@ body #nav-sidebar .module { flex-shrink:0 }
 body #header #user-tools #toggle-nav-sidebar.studio-menu {
     position:static; display:inline-flex; align-items:center; justify-content:center;
     width:auto; height:auto; min-height:32px; flex:none; padding:0 12px;
-    color:white; background:#ffffff14; border:1px solid #ffffff30; border-radius:999px;
+    color:white; background:var(--studio-header-control); border:1px solid #ffffff30; border-radius:999px;
     font:700 12px system-ui; box-shadow:none; margin:0;
 }
 body #header #toggle-nav-sidebar.studio-menu::before, body #header #toggle-nav-sidebar.studio-menu::after { content:none }
-body #header #user-tools #toggle-nav-sidebar.studio-menu:hover { background:#ffffff30 }
+body #header #user-tools #toggle-nav-sidebar.studio-menu:hover { background:var(--studio-header-hover) }
 @media(max-width:1024px) {
     body #header #user-tools #toggle-nav-sidebar.studio-menu { display:none }
 }
 body #content #result_list thead tr th,
 body #content #result_list thead tr th.sorted {
-    background:#e0eeec; color:#173f44; border:0; border-bottom:1px solid #d6e1df;
+    background:var(--studio-soft); color:var(--studio-brand-action); border:0; border-bottom:1px solid #d6e1df;
     padding:0 12px; height:52px; vertical-align:middle;
     font:800 14px/1.45 system-ui; letter-spacing:normal; text-transform:none;
 }
@@ -280,16 +274,16 @@ body #content #result_list thead th .text :is(a,span) {
 }
 body #content #result_list thead th .text a { display:flex; min-height:44px; align-items:center }
 body #content #result_list thead th.sorted .text a,
-body #content #result_list thead th .text a:hover { color:#116b72 }
+body #content #result_list thead th .text a:hover { color:var(--studio-brand-action) }
 body #content #result_list thead th .sortoptions {
     display:inline-flex; align-items:center; float:right; height:44px; gap:2px; padding:0; margin-left:6px;
 }
 body #content #result_list thead th .sortoptions :is(a,span) {
     display:grid; place-items:center; width:24px; height:28px; border-radius:9px;
-    background:#e5f3f0; color:#155d60; margin:0; padding:0; font:750 13px system-ui;
+    background:var(--studio-soft); color:var(--studio-brand-action); margin:0; padding:0; font:750 13px system-ui;
     opacity:1; text-decoration:none; text-indent:0;
 }
-body #content #result_list thead th .sortoptions a:hover { color:white; background:#173f44 }
+body #content #result_list thead th .sortoptions a:hover { color:white; background:var(--studio-brand-action) }
 body #content #result_list thead .sortoptions a.sortremove { background:transparent; color:#52636c }
 body #content #result_list thead .sortoptions .sortremove::before { content:"×" }
 body #content #result_list thead .sortoptions .ascending::before { content:"↑" }
@@ -305,7 +299,7 @@ body #content :is(#sitesettings_form,#activitylog_form) fieldset.module {
     min-width:0; margin:0; box-sizing:border-box; border-radius:16px;
 }
 body #content :is(#sitesettings_form,#activitylog_form) .module > h2 {
-    padding:13px 18px; font-size:15px; line-height:1.4; background:#102f35; color:white;
+    padding:13px 18px; font-size:15px; line-height:1.4; background:var(--studio-brand-action); color:white;
     margin:0; border-radius:15px 15px 0 0;
 }
 body #content :is(#sitesettings_form,#activitylog_form) .aligned > .form-row {
@@ -357,7 +351,7 @@ body #content #activitylog_form .related-widget-wrapper .select2-container {
 }
 body #content #activitylog_form .related-widget-wrapper-link:not(.view-related) {
     width:44px !important; min-width:44px; height:40px !important; border-radius:12px;
-    background:#e5f3f0; color:#116b72; font:750 13px system-ui; box-sizing:border-box;
+    background:var(--studio-soft); color:var(--studio-brand-action); font:750 13px system-ui; box-sizing:border-box;
     display:inline-flex; align-items:center; justify-content:center; text-decoration:none;
 }
 body #content #activitylog_form .related-widget-wrapper-link:not(.view-related) img { display:none !important }
@@ -371,7 +365,7 @@ body #content #activitylog_form .inline-group .tabular :is(th,td):last-child:not
 body #content #activitylog_form .inline-group .tabular .add-row a,
 body #content #activitylog_form .inline-group .tabular .inline-deletelink {
     display:inline-flex; width:auto; height:auto; padding:0 16px; min-height:38px; align-items:center;
-    background:#173f44; color:white; border-radius:999px; text-decoration:none;
+    background:var(--studio-brand-action); color:white; border-radius:999px; text-decoration:none;
     font:750 13px system-ui; text-indent:0; overflow:visible;
 }
 body #content #activitylog_form .inline-group .tabular .inline-deletelink { background:#fff1ef; color:#a1221a; font-size:0 }
@@ -447,17 +441,17 @@ body #content .studio-actions > .list-filter-dropdown h3 { position:absolute; cl
 body #content .studio-actions > .list-filter-dropdown select {
     box-sizing:border-box; max-width:100%; height:44px; min-height:44px; border-radius:22px;
     padding:0 34px 0 14px; appearance:none; -webkit-appearance:none;
-    border:1px solid #bccfce; color:#173f44; font:700 14px system-ui;
+    border:1px solid #bccfce; color:var(--studio-brand-action); font:700 14px system-ui;
     background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 19px center / 5px 5px no-repeat,
                linear-gradient(135deg,currentColor 50%,transparent 50%) right 14px center / 5px 5px no-repeat,white;
 }
 body #content #changelist.studio-list :is(.studio-refine, .object-tools li a, #toolbar input[type=submit]) {
     display:inline-flex; align-items:center; justify-content:center; gap:12px; margin:0;
     min-height:44px !important; padding:0 16px; border:0; border-radius:999px;
-    box-shadow:none; background:#173f44; color:white; cursor:pointer; font:700 14px system-ui;
+    box-shadow:none; background:var(--studio-brand-action); color:white; cursor:pointer; font:700 14px system-ui;
 }
 body #content #changelist.studio-list :is(.studio-refine, .object-tools li a, #toolbar input[type=submit]):hover,
-body #content #changelist.studio-list .studio-refine[aria-expanded=true] { background:#25686b }
+body #content #changelist.studio-list .studio-refine[aria-expanded=true] { background:var(--studio-brand-action) }
 body #content .studio-refine::after {
     content:""; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0;
     transform:translateY(-2px) rotate(45deg);
@@ -465,8 +459,8 @@ body #content .studio-refine::after {
 body #content .studio-refine[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg) }
 body #content .studio-active-filters { order:2; flex:1 0 100%; display:flex; flex-wrap:wrap; gap:6px }
 body #content .studio-active-filters a {
-    display:inline-flex; align-items:center; min-height:36px; padding:0 12px; background:#e0eeec;
-    color:#173f44; border-radius:20px; overflow-wrap:anywhere; font-size:13px;
+    display:inline-flex; align-items:center; min-height:36px; padding:0 12px; background:var(--studio-soft);
+    color:var(--studio-brand-action); border-radius:20px; overflow-wrap:anywhere; font-size:13px;
 }
 body #content .studio-active-filters a.studio-reset { background:transparent; color:#52636c; text-decoration:underline }
 
@@ -483,14 +477,14 @@ body #content .select2-container--admin-autocomplete .select2-selection--single 
     height:42px; right:10px; width:18px;
 }
 body #content .select2-container--admin-autocomplete .select2-selection--single .select2-selection__arrow b {
-    width:7px; height:7px; border:solid #255d63; border-width:0 2px 2px 0;
+    width:7px; height:7px; border:solid var(--studio-brand-action); border-width:0 2px 2px 0;
     margin:-7px 0 0 -5px; transform:rotate(45deg);
 }
 body #content .select2-container--open .select2-selection--single .select2-selection__arrow b {
     transform:rotate(225deg); margin-top:-2px;
 }
 body #content .select2-container--admin-autocomplete:is(.select2-container--open,.select2-container--focus) .select2-selection--single {
-    border-color:#1f6f73; box-shadow:0 0 0 3px #1f6f731c;
+    border-color:var(--studio-brand-action); box-shadow:0 0 0 3px #1f6f731c;
 }
 body #content .errors .select2-container--admin-autocomplete .select2-selection--single { border-color:var(--error-fg) }
 body > .select2-container--admin-autocomplete.select2-container--open .select2-dropdown {
@@ -503,11 +497,11 @@ body > .select2-container--admin-autocomplete .select2-search--dropdown { paddin
 body > .select2-container--admin-autocomplete .select2-search--dropdown input.select2-search__field {
     width:100%; height:44px; box-sizing:border-box; padding:0 14px 0 40px; margin:0;
     color:#17202a; font:400 16px/1.4 system-ui; border-radius:999px; border:1px solid #cbdad9;
-    background:#f5f9f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%2352676b' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") 14px center/18px no-repeat;
+    background:var(--studio-muted) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%2352676b' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") 14px center/18px no-repeat;
     box-shadow:none;
 }
 body > .select2-container--admin-autocomplete .select2-search--dropdown input.select2-search__field:focus {
-    outline:2px solid #1f6f73; outline-offset:0; background-color:white;
+    outline:2px solid var(--studio-brand-action); outline-offset:0; background-color:white;
 }
 body > .select2-container--admin-autocomplete .select2-search__field::placeholder { color:#586975; opacity:1 }
 body > .select2-container--admin-autocomplete .select2-results > .select2-results__options {
@@ -520,7 +514,7 @@ body > .select2-container--admin-autocomplete .select2-results .select2-results_
     font-size:15px; line-height:1.5; font-weight:550; overflow-wrap:anywhere;
 }
 body > .select2-container--admin-autocomplete .select2-results .select2-results__option[aria-selected=true] {
-    background:#e5f3f0; color:#105d58; font-weight:750;
+    background:var(--studio-soft); color:#105d58; font-weight:750;
 }
 body > .select2-container--admin-autocomplete .select2-results .select2-results__option[aria-selected=true]::after {
     content:""; width:6px; height:12px; margin:0 5px 3px auto; flex:none;
@@ -542,8 +536,8 @@ body > .select2-container--admin-autocomplete .select2-results :is(.select2-resu
 
 body.app-auth #content .studio-list .has-options > div:has(select) { display:none }
 body.app-auth #content .studio-list .has-options .studio-options { display:flex; gap:6px; margin-top:6px }
-body.app-auth #content .studio-list .studio-options a { min-height:36px; background:#e4f1ef; color:#173f44; text-decoration:none }
-body.app-auth #content .studio-list .studio-options a:is([aria-current],:hover,:focus-visible) { background:#173f44; color:white }
+body.app-auth #content .studio-list .studio-options a { min-height:36px; background:#e4f1ef; color:var(--studio-brand-action); text-decoration:none }
+body.app-auth #content .studio-list .studio-options a:is([aria-current],:hover,:focus-visible) { background:var(--studio-brand-action); color:white }
 body.app-auth #content .studio-actions #changelist-filter:not([hidden]) { grid-template-columns:1fr }
 
 body #content #changelist.studio-list .studio-actions > #toolbar {

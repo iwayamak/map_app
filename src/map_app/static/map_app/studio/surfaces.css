@@ -1,4 +1,4 @@
-/* Shared studio layout. Preserve widget behaviour and the portal palette. */
+/* Shared studio layout. Preserve widget behaviour and the shared palette. */
 body #content { box-sizing:border-box; overflow-wrap:anywhere }
 body #header #user-tools .admin-header-action { font-size:12px !important }
 body #content :is(.help,.helptext,.helptext li,.description,.action-counter,dt,.video-admin-progress-text) {
@@ -30,7 +30,7 @@ body #content .studio-section article { position:relative; gap:10px }
 body #content .studio-section article:has(a):hover { background:white; box-shadow:var(--studio-elev) }
 body #content .studio-section article h2 a { color:var(--studio-ink); text-decoration:none }
 body #content .studio-section article h2 a::after { content:""; position:absolute; inset:0; border-radius:24px }
-body #content .studio-section article p { color:#25686b; font-size:12px; text-transform:uppercase }
+body #content .studio-section article p { color:var(--studio-brand-action); font-size:12px; text-transform:uppercase }
 body #content .studio-section article span { font-size:13px; color:#52636c }
 body #content .studio-transfers {
     display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr)); gap:14px; margin-top:22px;
@@ -44,17 +44,17 @@ body #content .studio-transfer svg { width:18px; height:18px; stroke:currentColo
 body #content :is(a.studio-create,.studio-transfer a,.studio-related,.geocoding-button,.inline-group .add-row a) {
     position:relative; display:inline-flex; align-items:center; justify-content:center;
     white-space:nowrap; min-height:38px; padding:0 14px; border-radius:999px; border:0;
-    background:#e1f1ef; color:#125b60; font:750 13px/1.3 system-ui; text-decoration:none; cursor:pointer;
+    background:var(--studio-soft); color:var(--studio-brand-action); font:750 13px/1.3 system-ui; text-decoration:none; cursor:pointer;
 }
 body #content :is(a.studio-create,.studio-transfer a,.studio-related,.geocoding-button,.inline-group .add-row a):hover {
-    background:#173f44; color:#fff;
+    background:var(--studio-brand-action); color:#fff;
 }
 body #content .studio-transfers .studio-transfer a {
-    background:white; color:#195e61; border:1px solid #9cbdba; min-height:42px; gap:7px; box-sizing:border-box;
+    background:white; color:var(--studio-brand-action); border:1px solid var(--studio-border); min-height:42px; gap:7px; box-sizing:border-box;
 }
-body #content .studio-transfers .studio-transfer a:first-child { background:#173f44; border-color:#173f44; color:white }
+body #content .studio-transfers .studio-transfer a:first-child { background:var(--studio-brand-action); border-color:var(--studio-brand-action); color:white }
 body #content .studio-transfers .studio-transfer a.studio-duplicates { border-color:transparent; padding-inline:6px }
-body #content .studio-transfers .studio-transfer a:hover { background:#226e70; color:white }
+body #content .studio-transfers .studio-transfer a:hover { background:var(--studio-brand-action); color:white }
 @media(max-width:440px) {
     body #content .studio-transfer > div { display:grid }
     body #content .studio-transfers .studio-transfer a { min-height:44px }
@@ -69,10 +69,10 @@ body #content #changelist .actions {
 }
 body #content #changelist .actions label { display:flex; align-items:center; gap:8px; max-width:100%; font-size:14px }
 body #content #changelist .actions select { min-width:0; margin:0; flex:1; border-radius:12px; min-height:40px; font-size:14px }
-body #content #changelist .actions button { padding:0 18px; margin:0; min-height:40px; font-size:14px; background:#173f44; color:white; border-radius:24px }
+body #content #changelist .actions button { padding:0 18px; margin:0; min-height:40px; font-size:14px; background:var(--studio-brand-action); color:white; border-radius:24px }
 body #content #changelist .actions .action-counter { font-size:13px; margin:0 }
-body #content #changelist tbody tr.selected > * { background:#daf0eb !important }
-body #content #changelist input[type=checkbox] { accent-color:#1f6f73; width:18px; height:18px }
+body #content #changelist tbody tr.selected > * { background:var(--studio-soft) !important }
+body #content #changelist input[type=checkbox] { accent-color:var(--studio-brand-action); width:18px; height:18px }
 
 /* Editor size follows the number and type of fields. */
 body.change-form:not(.model-sitesettings,.model-activitylog) #content {
@@ -108,13 +108,13 @@ body #content :is(#location_form,#video_form,#domainfielddefinition_form) fields
     grid-column:1/-1;
 }
 body #content .module :is(h2.inline-heading,h2[id$="-heading"]) {
-    border:0; padding:14px 18px; background:#102f35; color:white; font-size:15px; line-height:1.45;
+    border:0; padding:14px 18px; background:var(--studio-brand-action); color:white; font-size:15px; line-height:1.45;
 }
 body #content #location_form .inline-group { background:white; overflow:hidden; border-radius:18px; box-shadow:var(--studio-elev) }
 body #content #location_form .inline-group fieldset { margin:0 }
 body #content #location_form .inline-group :is(.tabular,.wrapper,table) { width:100%; min-width:0; max-width:100%; margin:0; box-sizing:border-box }
 body #content #location_form .inline-group :is(td,th) { font-size:13px; padding:12px; background:white; vertical-align:middle }
-body #content #location_form .inline-group th { background:#e6f0ee; color:#26464b }
+body #content #location_form .inline-group th { background:var(--studio-soft); color:var(--studio-brand-action) }
 body #content #location_form .inline-group .original { width:0; padding:0 }
 body #content #location_form .inline-group td.delete { width:84px }
 body #content #location_form .inline-deletelink {
@@ -130,23 +130,23 @@ body #content .selector :is(h2,.selector-available-title,.selector-chosen-title)
 body #content #location_form .inline-group .errorlist li { white-space:normal; overflow-wrap:anywhere }
 body #content #location_form #photos-group .tabular td.field-image input[type=file] { box-sizing:border-box !important; min-width:0 !important }
 body #content #location_form #geocoding-wrapper { align-self:start; margin:0 !important }
-body #content #location_form #geocoding-wrapper a.geocoding-button { background:#173f44 !important; color:white !important; opacity:1 }
+body #content #location_form #geocoding-wrapper a.geocoding-button { background:var(--studio-brand-action) !important; color:white !important; opacity:1 }
 body #geocoding-result-modal .geocoding-modal-content, body #dup-confirm-overlay .dup-confirm-dialog {
     background:white; color:var(--studio-ink); border-radius:20px; border:1px solid var(--studio-edge); padding:20px;
 }
 body #geocoding-result-modal #geocoding-result-list > *, body #content .dup-choice-panel {
     font-size:14px; color:var(--studio-ink); background:var(--studio-wash); border:1px solid var(--studio-edge); border-radius:14px;
 }
-body #content .dup-choice-panel:is(:hover,.is-selected,[aria-pressed=true]) { border-color:#1f6f73; background:#d6efea }
+body #content .dup-choice-panel:is(:hover,.is-selected,[aria-pressed=true]) { border-color:var(--studio-brand-action); background:var(--studio-soft) }
 body #content :is(.dup-subtext,.dup-score-label,.dup-score-rank,.dup-select-hint,.dup-card-title) { font-size:13px; color:#435c62 }
 body #content :is(.dup-table-wrap,.dup-card) { border-radius:18px; background:white; box-shadow:var(--studio-elev) }
-body #content .dup-table-wrap th { background:#e2f0ed; color:#173f44; font-size:14px }
+body #content .dup-table-wrap th { background:var(--studio-soft); color:var(--studio-brand-action); font-size:14px }
 
 /* History, import, confirmations and account screens. */
 body #content:has(#change-history) { width:100%; max-width:1120px; margin:auto }
 body #content #change-history { overflow:auto; padding:0; background:white; border-radius:18px; box-shadow:var(--studio-elev) }
 body #content #change-history :is(th,td) { font-size:14px; padding:15px; text-align:left; vertical-align:top; background:white; border-bottom:1px solid var(--studio-edge) }
-body #content #change-history thead th { color:#173f44; font-weight:750; background:#e1f0ed }
+body #content #change-history thead th { color:var(--studio-brand-action); font-weight:750; background:var(--studio-soft) }
 body #content #change-history p { padding:16px; font-size:14px }
 body.delete-confirmation #content, body #content:has(.studio-import,#password_change_form), body.login #container {
     margin:24px auto; width:calc(100% - 28px); max-width:760px; padding:clamp(16px,3vw,32px);
@@ -160,11 +160,11 @@ body.login #container #content .submit-row { padding:0; border:0; margin-top:16p
 body.login #container #content input[type=submit] { width:100%; margin:0 }
 body.delete-confirmation #content :is(li,p), body #content .studio-import :is(pre,p) { font-size:14px; line-height:1.75 }
 body.delete-confirmation #content > ul, body #content .studio-import pre {
-    background:#f1f6f5; padding:14px 20px; border-radius:14px; margin:10px 0; white-space:normal;
+    background:var(--studio-muted); padding:14px 20px; border-radius:14px; margin:10px 0; white-space:normal;
 }
 body #content .studio-import pre { white-space:pre-wrap; overflow-wrap:anywhere }
 body.delete-confirmation #content li { list-style:none; padding:4px 0 }
-body.delete-confirmation #content ul ul { padding-left:14px; border-left:2px solid #bfd8d4 }
+body.delete-confirmation #content ul ul { padding-left:14px; border-left:2px solid var(--studio-border) }
 body.delete-confirmation #content h2,body #content .studio-import h2 { font:750 16px/1.5 system-ui; margin:20px 0 8px }
 body.delete-confirmation #content form > div, body #content .studio-import .submit-row {
     margin:24px 0 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end;
@@ -174,7 +174,7 @@ body.delete-confirmation #content form :is(input[type=submit],a.cancel-link) {
     margin:0; padding:0 20px; display:inline-flex; align-items:center; border-radius:999px;
     font:750 14px/1.4 system-ui; height:44px; background:#b42318; color:white;
 }
-body.delete-confirmation #content form a.cancel-link { order:-1; color:#173f44; background:#e6f2ef }
+body.delete-confirmation #content form a.cancel-link { order:-1; color:var(--studio-brand-action); background:var(--studio-soft) }
 body.delete-confirmation #content form input[type=submit]:hover { background:#931e17 }
 body #content .studio-import input[type=file] { margin:10px 0 }
 @media(max-width:768px) {
@@ -188,7 +188,7 @@ body #content .studio-import input[type=file] { margin:10px 0 }
     body #content #changelist #result_list.studio-cards :is(thead,tbody),body #content #changelist #result_list.studio-cards {
         display:block; width:100%; min-width:0 !important;
     }
-    body #content #changelist #result_list.studio-cards thead tr { display:flex; flex-wrap:wrap; align-items:center; overflow:auto; background:#e0eeec }
+    body #content #changelist #result_list.studio-cards thead tr { display:flex; flex-wrap:wrap; align-items:center; overflow:auto; background:var(--studio-soft) }
     body #content #changelist #result_list.studio-cards tbody tr { display:grid; padding:12px; gap:6px; border-bottom:1px solid var(--studio-edge) }
     body #content #changelist #result_list.studio-cards tbody :is(th,td) {
         display:flex; gap:10px; justify-content:space-between; min-width:0; width:auto; padding:3px; border:0; white-space:normal;
@@ -209,20 +209,20 @@ body #content #Location_tags-group .related-widget-wrapper a.studio-related {
     width:auto !important; height:38px !important; padding:0 10px !important;
 }
 body #content form .aligned .selector :is(.selector-chosen-title,.selector-available-title) {
-    background:#e4f1ee; border:0; padding:12px 14px;
+    background:var(--studio-soft); border:0; padding:12px 14px;
 }
 body #content form .aligned .selector :is(.selector-chosen-title,.selector-available-title) :is(label,p) {
-    white-space:normal; color:#173f44; line-height:1.5; font-size:13px;
+    white-space:normal; color:var(--studio-brand-action); line-height:1.5; font-size:13px;
 }
 body #content form .aligned .selector :is(.selector-filter,.selector-filter input) {
-    background:white; color:#173f44; margin:0; max-width:100%; min-width:0; box-sizing:border-box;
+    background:white; color:var(--studio-brand-action); margin:0; max-width:100%; min-width:0; box-sizing:border-box;
 }
 body #content form .aligned .selector select { font:14px/1.6 system-ui; padding:6px; background:white; color:#17202a }
 body #content form .aligned .selector select option { padding:6px; white-space:normal }
 body #content form .aligned .selector :is(.selector-chooseall,.selector-clearall) {
-    border-radius:24px; min-height:38px; background:#173f44; color:white; font-size:13px;
+    border-radius:24px; min-height:38px; background:var(--studio-brand-action); color:white; font-size:13px;
 }
-body #content .studio-import .submit-row a { font-size:14px; font-weight:700; text-decoration:none; padding:10px 16px; border-radius:24px; background:#e4f1ee }
+body #content .studio-import .submit-row a { font-size:14px; font-weight:700; text-decoration:none; padding:10px 16px; border-radius:24px; background:var(--studio-soft) }
 body #content #changelist #result_list.studio-cards thead tr th { flex-shrink:0; white-space:nowrap }
 body #content #changelist #result_list.studio-cards tbody tr :is(th,td) { overflow-wrap:anywhere; word-break:normal }
 body #content #changelist #result_list.studio-cards tbody tr :is(th,td)::before { white-space:nowrap }
@@ -236,7 +236,7 @@ body #content #activitylog_form .aligned .form-row[class*="field-dyn__"] :is(inp
 body #content:not(:has(#content-main,form,.dup-page-note)):has(> p) {
     margin:24px auto; width:calc(100% - 28px); max-width:740px; background:white; border-radius:20px; box-shadow:var(--studio-elev);
 }
-body #content > p > a[href="/admin/"] { display:inline-block; border-radius:24px; padding:12px 18px; background:#173f44; color:white; text-decoration:none }
+body #content > p > a[href="/admin/"] { display:inline-block; border-radius:24px; padding:12px 18px; background:var(--studio-brand-action); color:white; text-decoration:none }
 body #content #Location_tags-group .field-tag .related-widget-wrapper {
     width:100%; min-width:0 !important; gap:6px !important;
 }
@@ -250,11 +250,6 @@ body #content #Location_tags-group .field-tag .select2-container {
 
 /* The piano artwork occupies 831 of the original 1024 transparent pixels. */
 body #header #site-name img[data-piano-logo] {
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    box-shadow: none;
     height: auto;
     aspect-ratio: 1;
 }

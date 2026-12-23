@@ -34,6 +34,10 @@
 <script src="{% static 'map_app/js/admin_loading.js' %}?v=20260608-8" defer></script>
 <style>
     :root {
+        {% if studio_site %}
+        --studio-brand: {{ admin_brand_color|default:"#667eea" }};
+        --studio-background: var(--pm-admin-header-background);
+        {% endif %}
         --pm-admin-header-background: {{ admin_header_background|default:"linear-gradient(135deg, #667eea 0%, #764ba2 100%)" }};
     }
 </style>

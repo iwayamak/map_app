@@ -1,3 +1,5 @@
+import re
+
 from django.conf import settings
 from django.contrib import admin
 
@@ -62,19 +64,27 @@ def hide_shared_admin_app_entries(app_list, app_label=None):
     return app_list
 
 
-def build_admin_header_background(terms):
-    header_bg_mode = (terms.get("header_bg_mode") or "gradient").strip()
-    if header_bg_mode == "solid":
-        return (terms.get("header_bg_solid_color") or "#667eea").strip()
+def admin_header_theme(terms):
+    """Use the same public settings for the header and the solid control color."""
+    def color(key, default):
+        value = str(terms.get(key) or "").strip()
+        return value if re.fullmatch(r"#[0-9a-fA-F]{6}", value) else default
 
-    angle = terms.get("header_bg_gradient_angle", 135)
+    if str(terms.get("header_bg_mode")).strip() == "solid":
+        base = color("header_bg_solid_color", "#667eea")
+        return base, base
+
     try:
-        angle = int(angle)
-    except (TypeError, ValueError):
+        angle = int(terms.get("header_bg_gradient_angle", 135))
+    except (TypeError, ValueError, OverflowError):
         angle = 135
-    start = (terms.get("header_bg_gradient_from") or "#667eea").strip()
-    end = (terms.get("header_bg_gradient_to") or "#764ba2").strip()
-    return f"linear-gradient({angle}deg, {start} 0%, {end} 100%)"
+    start = color("header_bg_gradient_from", "#667eea")
+    end = color("header_bg_gradient_to", "#764ba2")
+    return start, f"linear-gradient({angle}deg, {start} 0%, {end} 100%)"
+
+
+def build_admin_header_background(terms):
+    return admin_header_theme(terms)[1]
 
 
 def install_admin_site_context(
@@ -125,7 +135,8 @@ def install_admin_site_context(
             app_list = hide_shared_admin_app_entries(app_list, app_label=app_label)
         terms = getattr(request, "_map_app_domain_terms", None)
         if terms is None:
-            _, terms = _resolve_site_context()
+            settings_obj, terms = _resolve_site_context()
+            request._map_app_site_settings = settings_obj
             request._map_app_domain_terms = terms
         _apply_admin_labels(terms)
 
@@ -188,7 +199,7 @@ def install_admin_site_context(
         context["admin_loading_spinner_style"] = (terms.get("loading_spinner_style") or "simple_ring").strip()
         context["admin_header_logo_emoji"] = (terms.get("header_logo_emoji") or "🎹").strip()
         context["admin_header_subtitle"] = (terms.get("subtitle") or "").strip()
-        context["admin_header_background"] = build_admin_header_background(terms)
+        context["admin_brand_color"], context["admin_header_background"] = admin_header_theme(terms)
         return context
 
     admin.site.get_app_list = _patched_get_app_list

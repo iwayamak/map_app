@@ -3,10 +3,19 @@ from unittest import TestCase
 
 from django.template import Context, Engine
 
-from map_app.admin_site_context import prepare_studio_cards, studio_account_links, studio_for_host
+from map_app.admin_site_context import admin_header_theme, prepare_studio_cards, studio_account_links, studio_for_host
 
 
 class StudioTests(TestCase):
+    def test_header_and_controls_share_public_colors(self):
+        self.assertEqual(admin_header_theme({
+            "header_bg_mode": "solid", "header_bg_solid_color": "#123456",
+        }), ("#123456", "#123456"))
+        self.assertEqual(admin_header_theme({
+            "header_bg_gradient_from": "#abcdef", "header_bg_gradient_angle": 75,
+            "header_bg_gradient_to": "#eeeeee;display:none",
+        }), ("#abcdef", "linear-gradient(75deg, #abcdef 0%, #764ba2 100%)"))
+
     def test_only_the_two_sites_get_studio_navigation(self):
         self.assertEqual(studio_for_host("PIANO.suu3.jp:443"), "piano")
         self.assertEqual(studio_for_host("goshuin.suu3.jp"), "goshuin")
