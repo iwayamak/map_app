@@ -53,3 +53,16 @@ class DeliveryTests(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertIn("no-store", response["Cache-Control"])
         storage.delivery_url.assert_called_once_with("videos/a.mp4", "HEAD")
+
+    @override_settings(MAP_MEDIA_BRIDGE=True)
+    @patch.object(media, "allowed", return_value=True)
+    def test_backend_without_an_image_reader_uses_existing_delivery(self, check):
+        request = RequestFactory().get("/", HTTP_SEC_FETCH_DEST="image")
+        request.user = self.guest
+        storage = Mock(spec=["delivery_url"])
+        storage.delivery_url.return_value = "https://example.com/photo.webp"
+        with patch.object(media, "default_storage", storage):
+            response = media.deliver(request, "site/photo.webp")
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("no-store", response["Cache-Control"])
+        storage.delivery_url.assert_called_once_with("site/photo.webp", "GET")

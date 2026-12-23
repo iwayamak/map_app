@@ -2,8 +2,6 @@
 from django.core.cache import cache
 from django.conf import settings
 
-from .object_image import image_get, serve_image, validator_key
-
 try:
     from redis.exceptions import RedisError
 except ImportError:  # Redis is optional for hosts using the local cache.
@@ -34,6 +32,8 @@ def _remember(key, data, seconds):
 
 def invalidate(storage, name):
     if name.startswith(PUBLIC_PREFIXES):
+        from .object_image import validator_key
+
         try:
             cache.delete(validator_key(storage.bucket_name, storage.object_key(name)))
         except CACHE_ERRORS:
@@ -42,7 +42,12 @@ def invalidate(storage, name):
 
 def response(request, storage, name):
     if not (getattr(settings, "MAP_PUBLIC_IMAGE_CACHE_ENABLED", True)
-            and name.startswith(PUBLIC_PREFIXES) and image_get(request, name)):
+            and name.startswith(PUBLIC_PREFIXES) and hasattr(storage, "image_reader")):
+        return None
+    # Filesystem-only installations do not depend on the S3 SDK.
+    from .object_image import image_get, serve_image
+
+    if not image_get(request, name):
         return None
     try:
         return serve_image(
