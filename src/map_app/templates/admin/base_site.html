@@ -12,7 +12,7 @@
 {% block extrahead %}
 {{ block.super }}
 {% if studio_site %}
-    {% include "admin/studio/header_metrics.html" %}
+    {% include "map_app/header_metrics.html" %}
     <link rel="stylesheet" href="{% static 'map_app/studio/portal.css' %}">
     <script defer src="{% static 'map_app/studio/map_list.js' %}"></script>
     <script defer src="{% static 'map_app/studio/admin_navigation.js' %}"></script>

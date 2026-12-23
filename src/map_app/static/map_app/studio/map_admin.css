@@ -6,6 +6,8 @@
     --studio-edge:#173f441c;
     --studio-wash:var(--studio-muted);
     --studio-elev:0 12px 34px #102f350c;
+    /* Keep the public theme when admin-interface resets --header-bg in dark OS mode. */
+    --header-bg:var(--studio-background, var(--studio-brand));
     --admin-interface-header-background-color:var(--studio-brand);
     --admin-interface-save-button-background-color:var(--default-button-bg);
     --admin-interface-save-button-background-hover-color:var(--default-button-hover-bg);
@@ -17,8 +19,8 @@
     --admin-interface-generic-link-color:var(--link-fg);
     --admin-interface-generic-link-hover-color:var(--studio-brand-action-hover);
     --admin-interface-delete-button-background-color:#b42318;
-    --pm-header-logo-size:42px;
-    --pm-header-logo-size-mobile:38px;
+    --pm-header-logo-size:var(--site-logo);
+    --pm-header-logo-size-mobile:var(--site-logo);
     --pm-header-title-size:17px;
     --pm-header-title-size-mobile:15px;
     --pm-header-subtitle-size:11px;
@@ -34,6 +36,8 @@ body #header {
     background:var(--header-bg) !important; min-height:66px; flex:none; height:auto !important; box-sizing:border-box;
     padding:12px clamp(12px,2vw,28px) !important; box-shadow:0 10px 32px #102f351a !important;
 }
+body.admin-interface #header:has(.studio-toggle) { padding-left:var(--map-brand-inset) !important }
+body.admin-interface #header #branding:has(.studio-toggle) #site-name > a { gap:var(--map-brand-gap) }
 body #header #branding { margin:0 !important; min-width:0 }
 body #header #site-name { flex:0 1 auto; width:auto; font-size:17px }
 body #header #site-name > a { color:white; text-decoration:none; gap:12px; white-space:normal }
