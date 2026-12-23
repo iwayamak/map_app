@@ -11,11 +11,12 @@
         dialog.style.setProperty('--studio-x', Math.max(12, Math.min(left - 36, innerWidth - 344)) + 'px');
         dialog.style.setProperty('--studio-y', Math.max(8, bottom + 10) + 'px');
     };
-    toggle.addEventListener('click', () => {
+    toggle.addEventListener('click', event => {
         position();
         dialog.showModal();
         toggle.setAttribute('aria-expanded', 'true');
-        dialog.querySelector('a:not([aria-current])')?.focus();
+        // A pointer opens the dialog on its close button, without highlighting another site.
+        if (event.detail === 0) dialog.querySelector('a:not([aria-current])')?.focus();
     });
     window.addEventListener('resize', () => { if (dialog.open) position(); });
     dialog.addEventListener('close', () => {

@@ -21,10 +21,10 @@
     --admin-interface-delete-button-background-color:#b42318;
     --pm-header-logo-size:var(--site-logo);
     --pm-header-logo-size-mobile:var(--site-logo);
-    --pm-header-title-size:17px;
-    --pm-header-title-size-mobile:15px;
-    --pm-header-subtitle-size:11px;
-    --pm-header-subtitle-size-mobile:10px;
+    --pm-header-title-size:var(--site-title);
+    --pm-header-title-size-mobile:var(--site-title);
+    --pm-header-subtitle-size:var(--map-subtitle);
+    --pm-header-subtitle-size-mobile:var(--map-subtitle);
     --body-bg:var(--studio-wash);
     --body-fg:var(--studio-ink);
     --studio-header-control:#0003;
@@ -46,8 +46,19 @@ body #header .pm-admin-header-logo, body #header .pm-admin-header-logo-emoji {
     box-sizing:border-box; padding:2px; object-fit:contain;
 }
 body #header .pm-admin-header-logo-emoji { display:grid; place-items:center; font-size:24px }
-body #header #site-name .pm-admin-header-text > span { color:#fff; line-height:1.4; font-weight:800 }
-body #header #site-name .pm-admin-header-subtitle { color:#fff; line-height:1.45 }
+#header #branding #site-name .pm-admin-header-text {
+    --studio-font:var(--map-brand-font);
+    --studio-heading:700;
+}
+body.admin-interface #header #branding:has(.studio-toggle) #site-name .pm-admin-header-text > :is(span,small) {
+    color:#fff; line-height:var(--map-brand-leading); font-family:var(--map-brand-font) !important;
+}
+body #header #branding #site-name .studio-compact > span {
+    font-weight:700 !important; font-family:var(--map-brand-font) !important;
+}
+#header #branding #site-name .pm-admin-header-text .studio-compact small {
+    margin:0; font-size:var(--map-subtitle); font-weight:400; opacity:.9;
+}
 body #content { min-width:0; box-sizing:border-box }
 body #content .pm-data-management-card { padding:16px }
 body #content .pm-data-management-button { margin:4px 4px 4px 0; padding:8px 14px }

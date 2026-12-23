@@ -1,7 +1,16 @@
 {% include "admin/studio/header_metrics.html" %}
 <style>
-:root { --map-brand-inset: 20px; --map-brand-gap: 10px; }
+:root {
+    --map-brand-inset: 20px;
+    --map-brand-gap: 10px;
+    --map-brand-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --map-brand-leading: 1.2;
+    --map-subtitle: 13px;
+}
 @media (max-width: 768px) {
-    :root { --map-brand-inset: 12px; }
+    :root { --map-brand-inset: 12px; --map-subtitle: 12px; }
+}
+@media (max-width: 350px) {
+    :root { --site-title: 14px; }
 }
 </style>

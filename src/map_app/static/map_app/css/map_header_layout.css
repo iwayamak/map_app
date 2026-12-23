@@ -51,6 +51,7 @@
 
 .map-header-text {
     min-width: 0;
+    font-family: var(--map-brand-font);
 }
 
 .map-header-logo {
@@ -68,15 +69,16 @@
     margin: 0;
     font-size: var(--site-title);
     font-weight: bold;
-    line-height: 1.2;
+    line-height: var(--map-brand-leading);
     white-space: nowrap;
 }
 
 .map-header-subtitle {
     margin: 0;
-    font-size: 13px;
+    font-size: var(--map-subtitle);
+    font-weight: 400;
     opacity: 0.9;
-    line-height: 1.2;
+    line-height: var(--map-brand-leading);
     white-space: nowrap;
 }
 
@@ -427,17 +429,7 @@
         min-width: 0;
     }
 
-    .map-header-title {
-        font-size: var(--site-title);
-        white-space: nowrap;
-        max-width: 100%;
-    }
-
-    .map-header-subtitle {
-        font-size: 12px;
-        white-space: nowrap;
-        max-width: 100%;
-    }
+    .map-header-text { flex: 1 }
 
     #map-search-form {
         width: 100%;

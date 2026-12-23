@@ -82,12 +82,12 @@ function fitHeaderTextToSingleLine() {
         return;
     }
 
-    var availableWidth = Math.floor(textWrap.getBoundingClientRect().width);
+    var availableWidth = textWrap.clientWidth;
     if (!availableWidth) return;
 
     var maxTitle = parseFloat(getComputedStyle(header).getPropertyValue("--site-title")) || 15;
     var minTitle = 13;
-    var maxSubtitle = 12;
+    var maxSubtitle = parseFloat(getComputedStyle(header).getPropertyValue("--map-subtitle")) || 12;
     var minSubtitle = 10;
     var ratio = maxSubtitle / maxTitle;
     var titleSize = maxTitle;

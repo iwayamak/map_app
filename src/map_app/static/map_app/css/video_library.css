@@ -32,11 +32,6 @@ body.video-short-body {
     --map-loading-spinner-shadow: rgba(37, 99, 235, 0.24);
 }
 
-.video-page-header .map-header-title,
-.video-page-header .map-header-subtitle {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
 .video-page-header {
     z-index: 1000;
 }
