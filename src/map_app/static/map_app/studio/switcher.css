@@ -67,6 +67,7 @@ body #studio-sites .studio-destination {
     color:#173f44; font:bold 13px/1 system-ui,sans-serif;
 }
 .studio-mark > span { font-size:21px }
+.studio-mark:has(img) > span { visibility:hidden }
 /* Destination colors stay the same whichever admin opened the switcher. */
 .studio-mark[data-site="piano"] { --mark-bg:#667eea }
 .studio-mark[data-site="goshuin"] { --mark-bg:#c73e2d }

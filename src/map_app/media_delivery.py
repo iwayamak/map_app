@@ -4,7 +4,7 @@ from django.conf import settings
 from django.core.files.storage import default_storage
 from django.db.models import Q
 from django.http import Http404, HttpResponseRedirect
-from django.views.decorators.cache import never_cache
+from django.utils.cache import add_never_cache_headers, patch_vary_headers
 from django.views.decorators.http import require_safe
 
 from .domain import get_location_model, get_location_photo_model, get_site_settings_model, get_video_model
@@ -36,11 +36,24 @@ def allowed(name, user):
 
 
 @require_safe
-@never_cache
 def deliver(request, name):
-    if not getattr(settings, "MAP_MEDIA_BRIDGE", False) or not allowed(name, request.user):
+    if not getattr(settings, "MAP_MEDIA_BRIDGE", False):
         raise Http404
-    response = HttpResponseRedirect(default_storage.delivery_url(name, request.method))
+    if name == "current/logo":
+        # The filename changes when an administrator replaces a logo.
+        name = get_site_settings_model().objects.values_list("site_logo", flat=True).first()
+        if not name or not name.startswith("site/"):
+            raise Http404
+    if not allowed(name, request.user):
+        raise Http404
+
+    from . import public_image_cache
+
+    response = public_image_cache.response(request, default_storage, name)
+    if response is None:
+        response = HttpResponseRedirect(default_storage.delivery_url(name, request.method))
+        add_never_cache_headers(response)
+    patch_vary_headers(response, ["Sec-Fetch-Dest", "Cookie"])
     response["Referrer-Policy"] = "no-referrer"
     response["X-Robots-Tag"] = "noindex"
     return response
