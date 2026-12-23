@@ -123,3 +123,34 @@
         bindPageTransitions();
     }
 })(window);
+
+// Sample after navigation, with no extra script request or user identifiers.
+(function () {
+    if (Math.random() >= 0.1 || !window.PerformanceObserver || !window.fetch || document.hidden) return;
+    const page = location.pathname === "/" ? "map" : location.pathname.startsWith("/videos/") ? "videos" : null;
+    if (!page) return;
+    let lcp = 0;
+    let sent = false;
+    const record = entries => {
+        if (entries.length) lcp = Math.round(entries[entries.length - 1].startTime);
+    };
+    try {
+        const observer = new PerformanceObserver(list => record(list.getEntries()));
+        observer.observe({type: "largest-contentful-paint", buffered: true});
+        const flush = () => {
+            if (sent) return;
+            sent = true;
+            record(observer.takeRecords());
+            observer.disconnect();
+            if (!lcp || lcp > 120000) return;
+            fetch("/analytics/performance/", {
+                method: "POST", credentials: "omit", referrerPolicy: "origin",
+                mode: "same-origin", keepalive: true,
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({page, lcp_ms: lcp})
+            }).catch(() => {});
+        };
+        document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+        window.addEventListener("pagehide", flush, {once: true});
+    } catch (_) { /* Unsupported performance entry type. */ }
+})();
