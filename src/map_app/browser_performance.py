@@ -21,7 +21,12 @@ def timing_report(body):
     value = data.get("lcp_ms")
     if type(value) is not int or not 0 < value <= 120_000:
         return None
-    return {"event": "performance", "page": data["page"], "lcp_ms": value}
+    report = {"event": "performance", "page": data["page"], "lcp_ms": value}
+    if data.get("screen") in ("small", "large"):
+        report["screen"] = data["screen"]
+    if data["page"] == "videos" and data.get("view") in ("list", "detail"):
+        report["view"] = data["view"]
+    return report
 
 
 @require_POST

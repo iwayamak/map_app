@@ -129,6 +129,8 @@
     if (Math.random() >= 0.1 || !window.PerformanceObserver || !window.fetch || document.hidden) return;
     const page = location.pathname === "/" ? "map" : location.pathname.startsWith("/videos/") ? "videos" : null;
     if (!page) return;
+    const screen = window.innerWidth <= 768 ? "small" : "large";
+    const view = page === "videos" ? (location.pathname === "/videos/" ? "list" : "detail") : undefined;
     let lcp = 0;
     let sent = false;
     const record = entries => {
@@ -147,7 +149,7 @@
                 method: "POST", credentials: "omit", referrerPolicy: "origin",
                 mode: "same-origin", keepalive: true,
                 headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({page, lcp_ms: lcp})
+                body: JSON.stringify({page, screen, view, lcp_ms: lcp})
             }).catch(() => {});
         };
         document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
